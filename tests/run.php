@@ -80,11 +80,8 @@ function ustc_run_2025($state_name, $gross, $residency)
 {
     $fwh = round($gross * 0.08, 2);
     $swh = round($gross * 0.03, 2);
-    $fed_settings = T::call('get_federal_settings');
-    $state_settings = T::call('get_state_settings');
-    $federal = T::call('calculate_federal', $gross, $fwh, $swh, $residency, $fed_settings);
-    $selected = T::call('get_state_settings_by_name', $state_name, $state_settings);
-    $state = T::call('calculate_state', $state_name, $gross, $swh, $residency, $selected, $federal);
+    $federal = T::call('calculate_federal_for_year', 2025, $gross, $fwh, $swh, $residency);
+    $state = T::call('calculate_state_for_year', 2025, $state_name, $gross, $swh, $residency, $federal);
     return [
         'federal_tax' => $federal['tax'],
         'federal_diff' => $federal['tax_diff'],
@@ -100,7 +97,7 @@ const USTC_BASELINE_FILE = __DIR__ . '/baseline-2025.json';
 /** States that existed in 2025 (the baseline's own state list is authoritative). */
 function ustc_baseline_states()
 {
-    return array_map(function ($s) { return $s; }, ustc_prop('states_info'));
+    return T::call('states_for_year', 2025);
 }
 
 function ustc_record_baseline()

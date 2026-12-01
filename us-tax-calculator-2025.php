@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: US Tax Calculator 2025
- * Description: Provides a shortcode [us_tax_calculator_2025] to calculate federal and state tax outcomes for resident and non-resident scenarios for tax year 2025.
- * Version: 1.0.0
+ * Description: Provides a shortcode [us_tax_calculator_2025] to calculate federal and state tax outcomes for resident and non-resident scenarios for tax years 2025 and 2026.
+ * Version: 2.0.0
  * Author: OpenAI ChatGPT
  */
 
@@ -12,8 +12,27 @@ if (!defined('ABSPATH')) {
 
 class USTaxCalculator2025
 {
+    const YEARS = [2025, 2026];
+    const DEFAULT_YEAR = 2026;
+
+    // 2025 options keep their original names (the client has saved values in them).
     private $option_federal = 'ustc2025_federal_settings';
     private $option_state = 'us_tax_calculator_states_2025';
+    private $option_federal_2026 = 'ustc2026_federal_settings';
+    private $option_state_2026 = 'us_tax_calculator_states_2026';
+
+    // Edition-specific names. The "test" edition (built by tools/build-test-edition.php)
+    // uses its own names so it can run next to the live plugin without sharing anything.
+    private $edition = 'live';
+    private $shortcode_tag = 'us_tax_calculator_2025';
+    private $menu_slug = 'ustc2025';
+    private $menu_title = 'US Tax Calculator 2025';
+    private $group_prefix = 'ustc2025';
+    private $asset_prefix = 'ustc2025';
+
+    // States with no 2025 rules: shown as N/A when 2025 is selected.
+    private $states_new_in_2026 = ['KS', 'NM', 'WV'];
+
     private $states_info = [
         ['code' => 'AL', 'name' => 'Alabama'],
         ['code' => 'AK', 'name' => 'Alaska'],
@@ -30,6 +49,7 @@ class USTaxCalculator2025
         ['code' => 'IA', 'name' => 'Iowa'],
         ['code' => 'ID', 'name' => 'Idaho'],
         ['code' => 'IL', 'name' => 'Illinois'],
+        ['code' => 'KS', 'name' => 'Kansas'],
         ['code' => 'KY', 'name' => 'Kentucky'],
         ['code' => 'LA', 'name' => 'Louisiana'],
         ['code' => 'ME', 'name' => 'Maine'],
@@ -44,6 +64,7 @@ class USTaxCalculator2025
         ['code' => 'NH', 'name' => 'New Hampshire'],
         ['code' => 'NV', 'name' => 'Nevada'],
         ['code' => 'NJ', 'name' => 'New Jersey'],
+        ['code' => 'NM', 'name' => 'New Mexico'],
         ['code' => 'NY', 'name' => 'New York'],
         ['code' => 'OH', 'name' => 'Ohio'],
         ['code' => 'OR', 'name' => 'Oregon'],
@@ -57,17 +78,77 @@ class USTaxCalculator2025
         ['code' => 'VT', 'name' => 'Vermont'],
         ['code' => 'VA', 'name' => 'Virginia'],
         ['code' => 'WA', 'name' => 'Washington'],
+        ['code' => 'WV', 'name' => 'West Virginia'],
         ['code' => 'WI', 'name' => 'Wisconsin'],
         ['code' => 'WY', 'name' => 'Wyoming'],
     ];
 
-    public function __construct()
+    public function __construct($config = [])
     {
-        add_shortcode('us_tax_calculator_2025', [$this, 'render_shortcode']);
+        if (isset($config['edition']) && $config['edition'] === 'test') {
+            $this->edition = 'test';
+            $this->option_federal = 'ustc_test_federal_settings_2025';
+            $this->option_state = 'ustc_test_states_2025';
+            $this->option_federal_2026 = 'ustc_test_federal_settings_2026';
+            $this->option_state_2026 = 'ustc_test_states_2026';
+            $this->shortcode_tag = 'us_tax_calculator_test';
+            $this->menu_slug = 'ustc-test';
+            $this->menu_title = 'US Tax Calculator TEST';
+            $this->group_prefix = 'ustc_test';
+            $this->asset_prefix = 'ustc-test';
+        }
+
+        add_shortcode($this->shortcode_tag, [$this, 'render_shortcode']);
         add_action('admin_menu', [$this, 'register_admin_pages']);
         add_action('admin_init', [$this, 'register_settings']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
+        if ($this->edition === 'test') {
+            add_action('init', [$this, 'maybe_seed_test_options']);
+        }
+    }
+
+    /**
+     * Test edition only: on first run copy the live plugin's saved 2025 settings,
+     * so the client compares old and new code on the same numbers.
+     */
+    public function maybe_seed_test_options($force = false)
+    {
+        if ($this->edition !== 'test') {
+            return;
+        }
+        $pairs = [
+            $this->option_federal => 'ustc2025_federal_settings',
+            $this->option_state => 'us_tax_calculator_states_2025',
+        ];
+        foreach ($pairs as $test_option => $live_option) {
+            if (!$force && get_option($test_option, null) !== null) {
+                continue;
+            }
+            $live = get_option($live_option, null);
+            if ($live === null) {
+                continue;
+            }
+            update_option($test_option, $live);
+        }
+    }
+
+    private function normalize_year($year)
+    {
+        $year = intval($year);
+        return in_array($year, self::YEARS, true) ? $year : self::DEFAULT_YEAR;
+    }
+
+    /** States that have rules in the given year. */
+    private function states_for_year($year)
+    {
+        if ($year === 2026) {
+            return $this->states_info;
+        }
+        $new = $this->states_new_in_2026;
+        return array_values(array_filter($this->states_info, function ($s) use ($new) {
+            return !in_array($s['code'], $new, true);
+        }));
     }
 
     private function defaults_federal()
@@ -562,13 +643,13 @@ class USTaxCalculator2025
 
     public function enqueue_assets()
     {
-        $handle = 'ustc2025-styles';
+        $handle = $this->asset_prefix . '-styles';
         $css = '.ustc2025-wrapper{font-family:Arial,sans-serif;background:#f8f7fb;padding:8px;border-radius:10px}.ustc2025-card{background:#fff;border:1px solid #e6e2ed;border-radius:10px;box-shadow:0 4px 16px rgba(17,16,62,0.07);padding:20px;margin-bottom:18px}.ustc2025-form-header{font-size:20px;font-weight:600;margin:0 0 12px;color:#2b2341}.ustc2025-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.ustc2025-field label{display:block;font-size:16px;font-weight:600;margin-bottom:6px;color:#3a3352}.ustc2025-field input[type=number],.ustc2025-field select{width:100%;padding:12px 14px;border:1px solid #d6d1df;border-radius:8px;font-size:16px;color:#2b2341;background:#fff;box-sizing:border-box;transition:border-color .2s,box-shadow .2s}.ustc2025-field input[type=number]:focus,.ustc2025-field select:focus{outline:none;border-color:#5f2f88;box-shadow:0 0 0 2px rgba(95,47,136,0.12)}.ustc2025-actions{margin-top:8px;display:flex;gap:10px;align-items:center}.ustc2025-button{background:#5f2f88;color:#fff;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:600;transition:transform .1s ease,box-shadow .2s}.ustc2025-button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(95,47,136,0.25)}.ustc2025-button:disabled{opacity:.6;cursor:not-allowed}.ustc2025-reset{background:transparent;color:#5f2f88;border:1px solid #c9c2d7;padding:12px 18px;border-radius:8px;cursor:pointer}.ustc2025-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.ustc2025-column h3{margin-top:0;color:#2b2341;font-size:16px}.ustc2025-column p{margin:6px 0;font-size:14px;color:#4a425c}.ustc2025-owe{color:#e53935;font-weight:700}.ustc2025-refund{color:#2e8b57;font-weight:700}.ustc2025-tab-nav{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;padding:6px 2px;margin:12px 0 16px;scrollbar-width:thin;scrollbar-color:#c9c2d7 transparent}.ustc2025-tab-nav::-webkit-scrollbar{height:8px}.ustc2025-tab-nav::-webkit-scrollbar-thumb{background:#c9c2d7;border-radius:10px}.ustc2025-tab-nav::-webkit-scrollbar-track{background:transparent}.ustc2025-tab-nav a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;padding:10px 14px;border-radius:8px;border:1px solid #c9c2d7;background:#f5f5f5;box-shadow:0 1px 2px rgba(0,0,0,0.06);font-weight:600;color:#2b2341}.ustc2025-tab-nav a.active{background:#5f2f88;color:#fff;border-color:#5f2f88;box-shadow:0 2px 6px rgba(95,47,136,0.25)}.ustc2025-breakdown{background:#fafafa;border:1px solid #e0e0e0;border-radius:8px;padding:12px;margin-top:12px}.ustc2025-header{font-size:18px;font-weight:600;margin-bottom:8px;color:#5f2f88}.ustc2025-row{display:flex;gap:10px;flex-wrap:wrap}.ustc2025-row .ustc2025-col{flex:1;min-width:200px}';
         wp_register_style($handle, false);
         wp_enqueue_style($handle);
         wp_add_inline_style($handle, $css);
 
-        $script_handle = 'ustc2025-scripts';
+        $script_handle = $this->asset_prefix . '-scripts';
         wp_register_script($script_handle, false, [], false, true);
         wp_enqueue_script($script_handle);
         $script = <<<'JS'
@@ -619,10 +700,10 @@ JS;
     public function register_admin_pages()
     {
         add_menu_page(
-            __('US Tax Calculator 2025', 'ustc2025'),
-            __('US Tax Calculator 2025', 'ustc2025'),
+            $this->menu_title,
+            $this->menu_title,
             'manage_options',
-            'ustc2025',
+            $this->menu_slug,
             [$this, 'render_admin_page'],
             'dashicons-calculator',
             65
@@ -631,8 +712,10 @@ JS;
 
     public function register_settings()
     {
-        register_setting('ustc2025_federal_group', $this->option_federal);
-        register_setting('ustc2025_state_group', $this->option_state, ['sanitize_callback' => [$this, 'sanitize_state_settings']]);
+        register_setting($this->group_prefix . '_federal_group', $this->option_federal);
+        register_setting($this->group_prefix . '_state_group', $this->option_state, ['sanitize_callback' => [$this, 'sanitize_state_settings']]);
+        register_setting($this->group_prefix . '_federal_2026_group', $this->option_federal_2026, ['sanitize_callback' => [$this, 'sanitize_federal_settings_2026']]);
+        register_setting($this->group_prefix . '_state_2026_group', $this->option_state_2026, ['sanitize_callback' => [$this, 'sanitize_state_settings_2026']]);
     }
 
     private function get_federal_settings()
@@ -646,7 +729,7 @@ JS;
         $saved = get_option($this->option_state, []);
         $defaults = $this->defaults_states();
         $merged = [];
-        foreach ($this->states_info as $state) {
+        foreach ($this->states_for_year(2025) as $state) {
             $code = $state['code'];
             $merged[$code] = isset($saved[$code]) ? wp_parse_args($saved[$code], $defaults[$code]) : $defaults[$code];
         }
@@ -657,7 +740,7 @@ JS;
     {
         $defaults = $this->defaults_states();
         $clean = [];
-        foreach ($this->states_info as $state) {
+        foreach ($this->states_for_year(2025) as $state) {
             $code = $state['code'];
             $state_input = isset($input[$code]) ? $input[$code] : [];
             $clean[$code] = [
@@ -848,6 +931,445 @@ JS;
         return isset($all_settings[$code]) ? $all_settings[$code] : [];
     }
 
+    /* ---------------------------------------------------------------------
+     * Tax year 2026: defaults, settings, sanitizing, admin UI
+     * Every 2026 number lives in these settings (editable in admin);
+     * the calculation methods only read them.
+     * ------------------------------------------------------------------- */
+
+    /** Build a bracket list from [[up_to, rate%], ...]; '' as up_to means "and above". */
+    private static function rows_2026($pairs, $cols = ['up_to', 'rate'])
+    {
+        $rows = [];
+        foreach ($pairs as $pair) {
+            $rows[] = array_combine($cols, $pair);
+        }
+        return $rows;
+    }
+
+    private function defaults_federal_2026()
+    {
+        return [
+            'std_deduction' => 16100,
+            'brackets' => self::rows_2026([[12400, 10], [50400, 12], [105700, 22], [201775, 24], [256225, 32], [640600, 35], ['', 37]]),
+        ];
+    }
+
+    /**
+     * Fixed (non-numeric) logic per state for 2026. Not editable: it describes
+     * which routine runs and how thresholds compare.
+     *  - method: 'none' (no income tax), 'generic', or the special method name
+     *  - full_refund_compare: 'lte' (G <= threshold) or 'lt' (G < threshold)
+     *  - full_refund_resident_only: threshold applies to residents only
+     */
+    private function meta_2026()
+    {
+        $meta = [];
+        foreach ($this->states_info as $st) {
+            $meta[$st['code']] = ['method' => 'generic', 'full_refund_compare' => 'lte', 'full_refund_resident_only' => false];
+        }
+        foreach (['AK', 'FL', 'NV', 'NH', 'SD', 'TN', 'TX', 'WA', 'WY', 'DC'] as $code) {
+            $meta[$code]['method'] = 'none';
+        }
+        $special = [
+            'AL' => 'alabama_tax_2026', 'ID' => 'idaho_tax_2026', 'KY' => 'kentucky_tax_2026',
+            'MD' => 'maryland_tax_2026', 'MO' => 'missouri_tax_2026', 'MT' => 'montana_tax_2026',
+            'NY' => 'new_york_tax_2026', 'OH' => 'ohio_tax_2026', 'OR' => 'oregon_tax_2026',
+            'SC' => 'south_carolina_tax_2026', 'UT' => 'utah_tax_2026', 'VA' => 'virginia_tax_2026',
+        ];
+        foreach ($special as $code => $method) {
+            $meta[$code]['method'] = $method;
+        }
+        $meta['MD']['full_refund_compare'] = 'lt';
+        $meta['DE']['full_refund_resident_only'] = true;
+        return $meta;
+    }
+
+    /** One-line description of each special rule, shown in admin under the state's fields. */
+    private function notes_2026()
+    {
+        return [
+            'AL' => __('Standard deduction slides with total income: max until the phase-out start, then minus the reduction for every started step, never below the minimum. Taxable = G - standard deduction - personal exemption. Same for non-residents.', 'ustc2025'),
+            'DE' => __('Full refund threshold applies to residents only. Tax after credit <= 0 gives a full refund.', 'ustc2025'),
+            'ID' => __('Tax = taxable x rate + Permanent Building Fund. When taxable income is 0, no tax and no fund (full refund).', 'ustc2025'),
+            'KY' => __('Credit = a percentage of the tax, chosen by taxable income (first row whose limit is >= taxable). Above the last row: no credit.', 'ustc2025'),
+            'MD' => __('Full refund when total income is below the threshold (strictly less). Local tax = local rate x taxable income, added to state tax.', 'ustc2025'),
+            'MO' => __('Non-resident: taxable = G - federal tax x factor; the factor is chosen by the amount of the (non-resident) federal tax. No standard deduction for non-residents.', 'ustc2025'),
+            'MT' => __('Non-resident: taxable = G - state withholding (Montana only).', 'ustc2025'),
+            'NY' => __('Credit chosen by total income (first row whose limit is >= G). Tax after credit <= 0 gives a full refund.', 'ustc2025'),
+            'OH' => __('Taxable <= threshold: no tax. Above: base tax + rate x (taxable - threshold).', 'ustc2025'),
+            'OR' => __('Taxable = G - deduction - calculated federal tax (resident federal tax for residents, non-resident federal tax for non-residents).', 'ustc2025'),
+            'SC' => __('Taxable < threshold: low rate x taxable. Otherwise high rate x taxable - subtraction.', 'ustc2025'),
+            'UT' => __('Tax = G x rate. Residents: credit = max credit - phase-out rate x (G - phase-out start), between 0 and max credit. Non-residents: no credit.', 'ustc2025'),
+            'VA' => __('If total income <= low-income limit, the low-income credit is subtracted from the tax.', 'ustc2025'),
+        ];
+    }
+
+    private function defaults_states_2026()
+    {
+        $r = function ($pairs) {
+            return self::rows_2026($pairs);
+        };
+        $both = function ($amount) {
+            return ['std_deduction_r' => $amount, 'std_deduction_nr' => $amount];
+        };
+
+        $d = [];
+        foreach (['AK', 'FL', 'NV', 'NH', 'SD', 'TN', 'TX', 'WA', 'WY', 'DC'] as $code) {
+            $d[$code] = [];
+        }
+
+        $d['AL'] = [
+            'al_std_max' => 3000, 'al_std_min' => 2500, 'al_phase_start' => 26000, 'al_phase_step' => 500, 'al_phase_reduction' => 25,
+            'exemption' => 1500,
+            'brackets' => $r([[500, 2], [3000, 4], ['', 5]]),
+        ];
+        $d['AR'] = ['std_deduction_r' => 15083, 'std_deduction_nr' => 2470,
+            'brackets' => $r([[5600, 0], [11200, 2], [16000, 3], [26400, 3.4], ['', 3.7]]),
+            'credit_r' => 29, 'credit_nr' => 29];
+        $d['AZ'] = $both(16100) + ['flat_rate' => 2.5];
+        $d['CA'] = $both(5900) + [
+            'brackets' => $r([[11456, 1], [27157, 2], [42861, 4], [59498, 6], [75197, 8], [384109, 9.3], [460927, 10.3], [768213, 11.3], [1000000, 12.3], ['', 13.3]]),
+            'credit_r' => 158, 'credit_nr' => 158];
+        $d['CO'] = ['std_deduction_r' => 16100, 'std_deduction_nr' => 0, 'flat_rate' => 4.4];
+        $d['CT'] = ['full_refund_gross' => 15000] + $both(15000) + [
+            'brackets' => $r([[10000, 2], [50000, 4.5], [100000, 5.5], ['', 6]])];
+        $d['DE'] = ['full_refund_gross' => 9400] + $both(3250) + [
+            'brackets' => $r([[2000, 0], [5000, 2.2], [10000, 3.9], [20000, 4.8], [25000, 5.2], [60000, 5.55], ['', 6.6]]),
+            'credit_r' => 110, 'credit_nr' => 110];
+        $d['GE'] = $both(15000) + ['flat_rate' => 4.99];
+        $d['HI'] = $both(8000) + ['exemption' => 1144,
+            'brackets' => $r([[9600, 1.4], [14400, 3.2], [19200, 5.5], [24000, 6.4], [36000, 6.8], [48000, 7.2], [125000, 7.6], ['', 7.9]])];
+        $d['IA'] = ['std_deduction_r' => 16100, 'std_deduction_nr' => 0, 'flat_rate' => 3.8, 'credit_r' => 40, 'credit_nr' => 40];
+        $d['ID'] = ['std_deduction_r' => 16100, 'std_deduction_nr' => 0, 'exemption' => 4811, 'flat_rate' => 5.3, 'building_fund' => 10];
+        $d['IL'] = $both(2925) + ['flat_rate' => 4.95];
+        $d['KS'] = $both(3605) + ['exemption' => 9160, 'brackets' => $r([[23000, 5.2], ['', 5.58]])];
+        $d['KY'] = $both(3360) + ['flat_rate' => 3.5,
+            'ky_credit_tiers' => self::rows_2026([[15650, 100], [20865, 80]], ['taxable_up_to', 'credit_percent'])];
+        $d['LA'] = $both(12875) + ['flat_rate' => 3];
+        $d['MA'] = ['full_refund_gross' => 8000] + $both(8400) + ['flat_rate' => 5];
+        $d['MD'] = ['full_refund_gross' => 16100] + $both(6550) + [
+            'brackets' => $r([[1000, 2], [2000, 3], [3000, 4], [100000, 4.75], ['', 5]]),
+            'local_rate' => 2.25];
+        $d['ME'] = ['std_deduction_r' => 20600, 'std_deduction_nr' => 5300,
+            'brackets' => $r([[27450, 5.8], [64850, 6.75], ['', 7.15]])];
+        $d['MI'] = $both(5900) + ['flat_rate' => 4.25];
+        $d['MN'] = $both(15300) + ['brackets' => $r([[33310, 5.35], [109430, 6.8], [203150, 7.85], ['', 9.85]])];
+        $d['MO'] = ['std_deduction_r' => 16100,
+            'brackets' => $r([[1348, 0], [2696, 2], [4044, 2.5], [5392, 3], [6740, 3.5], [8088, 4], [9436, 4.5], ['', 4.7]]),
+            'mo_nr_factors' => self::rows_2026([[25000, 35], [50000, 25], [100000, 15], [125000, 5], ['', 0]], ['federal_tax_up_to', 'percent'])];
+        $d['MT'] = ['std_deduction_r' => 16100, 'brackets' => $r([[47500, 4.7], ['', 5.65]])];
+        $d['NC'] = $both(12750) + ['flat_rate' => 3.99];
+        $d['ND'] = $both(16100) + ['brackets' => $r([[48475, 0], [244825, 1.95], ['', 2.5]])];
+        $d['NJ'] = ['full_refund_gross' => 10000] + $both(1000) + [
+            'brackets' => $r([[20000, 1.4], [35000, 1.75], [40000, 3.5], [75000, 5.525], [500000, 6.37], [1000000, 8.97], ['', 10.75]])];
+        $d['NM'] = ['std_deduction_r' => 16100, 'std_deduction_nr' => 0,
+            'brackets' => $r([[5500, 1.5], [16500, 3.2], [33500, 4.3], [66500, 4.7], [210000, 4.9], ['', 5.9]])];
+        $d['NY'] = $both(8000) + [
+            'brackets' => $r([[8500, 3.9], [11700, 4.4], [13900, 5.15], [80650, 5.4], [215400, 5.9], [1077550, 6.85], [5000000, 9.65], [25000000, 10.3], ['', 10.9]]),
+            'ny_credit_table' => self::rows_2026([[10000, 65], [20000, 50], [28000, 30], ['', 0]], ['gross_up_to', 'credit'])];
+        $d['OH'] = $both(2400) + ['oh_threshold' => 26050, 'oh_base_tax' => 342, 'oh_rate' => 2.75];
+        $d['OR'] = ['std_deduction_r' => 2910, 'std_deduction_nr' => 0,
+            'brackets' => $r([[4550, 4.75], [11400, 6.75], [125000, 8.75], ['', 9.9]]),
+            'credit_r' => 263, 'credit_nr' => 0];
+        $d['PA'] = ['full_refund_gross' => 6500] + $both(0) + ['flat_rate' => 3.07];
+        $d['RI'] = ['std_deduction_r' => 16450, 'std_deduction_nr' => 5250,
+            'brackets' => $r([[81400, 3.75], [185150, 4.75], ['', 5.99]])];
+        $d['SC'] = ['std_deduction_r' => 15000, 'std_deduction_nr' => 0,
+            'sc_threshold' => 30000, 'sc_low_rate' => 1.99, 'sc_high_rate' => 5.21, 'sc_high_subtract' => 966];
+        $d['UT'] = ['flat_rate' => 4.45, 'ut_credit_max' => 966, 'ut_phaseout_start' => 18696, 'ut_phaseout_rate' => 1.3];
+        $d['VA'] = ['std_deduction_r' => 8750, 'std_deduction_nr' => 0, 'exemption' => 930,
+            'brackets' => $r([[3000, 2], [5000, 3], [17000, 5], ['', 5.75]]),
+            'va_low_income_gross' => 15600, 'va_low_income_credit' => 300];
+        $d['VT'] = $both(12950) + ['brackets' => $r([[49950, 3.35], [121100, 6.6], [252650, 7.6], ['', 8.75]])];
+        $d['WI'] = ['std_deduction_r' => 13560, 'std_deduction_nr' => 0, 'exemption' => 700,
+            'brackets' => $r([[15110, 3.5], [51950, 4.4], [332720, 5.3], ['', 7.65]])];
+        $d['WV'] = $both(2000) + ['brackets' => $r([[10000, 2.11], [25000, 2.81], [40000, 3.16], [60000, 4.22], ['', 4.58]])];
+
+        return $d;
+    }
+
+    private function field_labels_2026()
+    {
+        return [
+            'std_deduction' => __('Standard deduction (USD)', 'ustc2025'),
+            'std_deduction_r' => __('Standard deduction - resident (USD)', 'ustc2025'),
+            'std_deduction_nr' => __('Standard deduction - non-resident (USD)', 'ustc2025'),
+            'exemption' => __('Personal exemption - resident and non-resident (USD)', 'ustc2025'),
+            'flat_rate' => __('Flat rate (%)', 'ustc2025'),
+            'credit_r' => __('Credit - resident (USD)', 'ustc2025'),
+            'credit_nr' => __('Credit - non-resident (USD)', 'ustc2025'),
+            'full_refund_gross' => __('Full refund threshold on total income (USD)', 'ustc2025'),
+            'building_fund' => __('Permanent Building Fund (USD)', 'ustc2025'),
+            'local_rate' => __('Local tax rate (%)', 'ustc2025'),
+            'al_std_max' => __('Standard deduction - maximum (USD)', 'ustc2025'),
+            'al_std_min' => __('Standard deduction - minimum (USD)', 'ustc2025'),
+            'al_phase_start' => __('Phase-out starts at total income (USD)', 'ustc2025'),
+            'al_phase_step' => __('Phase-out step (USD)', 'ustc2025'),
+            'al_phase_reduction' => __('Reduction per started step (USD)', 'ustc2025'),
+            'oh_threshold' => __('Tax-free taxable income up to (USD)', 'ustc2025'),
+            'oh_base_tax' => __('Base tax above the threshold (USD)', 'ustc2025'),
+            'oh_rate' => __('Rate above the threshold (%)', 'ustc2025'),
+            'sc_threshold' => __('Rate switch at taxable income (USD)', 'ustc2025'),
+            'sc_low_rate' => __('Rate below the switch (%)', 'ustc2025'),
+            'sc_high_rate' => __('Rate from the switch (%)', 'ustc2025'),
+            'sc_high_subtract' => __('Subtraction from the switch (USD)', 'ustc2025'),
+            'ut_credit_max' => __('Resident credit - maximum (USD)', 'ustc2025'),
+            'ut_phaseout_start' => __('Credit phase-out starts at total income (USD)', 'ustc2025'),
+            'ut_phaseout_rate' => __('Credit phase-out rate (%)', 'ustc2025'),
+            'va_low_income_gross' => __('Low-income credit up to total income (USD)', 'ustc2025'),
+            'va_low_income_credit' => __('Low-income credit (USD)', 'ustc2025'),
+            'brackets' => __('Tax brackets (marginal; empty "up to" = and above)', 'ustc2025'),
+            'ky_credit_tiers' => __('Credit tiers by taxable income', 'ustc2025'),
+            'mo_nr_factors' => __('Non-resident federal tax factor (by federal tax amount)', 'ustc2025'),
+            'ny_credit_table' => __('Credit by total income', 'ustc2025'),
+        ];
+    }
+
+    private function column_labels_2026()
+    {
+        return [
+            'up_to' => __('Up to (USD)', 'ustc2025'),
+            'rate' => __('Rate (%)', 'ustc2025'),
+            'taxable_up_to' => __('Taxable income up to (USD)', 'ustc2025'),
+            'credit_percent' => __('Credit (% of tax)', 'ustc2025'),
+            'federal_tax_up_to' => __('Federal tax up to (USD)', 'ustc2025'),
+            'percent' => __('Factor (%)', 'ustc2025'),
+            'gross_up_to' => __('Total income up to (USD)', 'ustc2025'),
+            'credit' => __('Credit (USD)', 'ustc2025'),
+        ];
+    }
+
+    private function get_federal_settings_2026()
+    {
+        $saved = get_option($this->option_federal_2026, []);
+        return wp_parse_args(is_array($saved) ? $saved : [], $this->defaults_federal_2026());
+    }
+
+    private function get_state_settings_2026()
+    {
+        $saved = get_option($this->option_state_2026, []);
+        $saved = is_array($saved) ? $saved : [];
+        $defaults = $this->defaults_states_2026();
+        $merged = [];
+        foreach ($this->states_info as $st) {
+            $code = $st['code'];
+            $merged[$code] = isset($saved[$code]) && is_array($saved[$code]) ? wp_parse_args($saved[$code], $defaults[$code]) : $defaults[$code];
+        }
+        return $merged;
+    }
+
+    /** Sanitize one settings group against its defaults: scalars to float, tables row by row. */
+    private function sanitize_group_2026($input, $defaults)
+    {
+        $input = is_array($input) ? $input : [];
+        $clean = [];
+        foreach ($defaults as $key => $default) {
+            if (is_array($default)) {
+                $columns = !empty($default) ? array_keys($default[0]) : ['up_to', 'rate'];
+                if (!isset($input[$key]) || !is_array($input[$key])) {
+                    $clean[$key] = $default;
+                    continue;
+                }
+                $rows = [];
+                foreach ($input[$key] as $row) {
+                    if (!is_array($row)) {
+                        continue;
+                    }
+                    $filled = array_filter($columns, function ($c) use ($row) {
+                        return isset($row[$c]) && trim((string) $row[$c]) !== '';
+                    });
+                    if (empty($filled)) {
+                        continue;
+                    }
+                    $clean_row = [];
+                    foreach ($columns as $c) {
+                        $value = isset($row[$c]) ? trim((string) $row[$c]) : '';
+                        // "...up_to" columns may stay empty: that row has no upper limit.
+                        $is_limit = substr($c, -5) === 'up_to';
+                        $clean_row[$c] = ($is_limit && $value === '') ? '' : floatval($value);
+                    }
+                    $rows[] = $clean_row;
+                }
+                $clean[$key] = $this->sort_rows_2026($rows, $columns[0]);
+            } else {
+                $clean[$key] = isset($input[$key]) ? floatval($input[$key]) : floatval($default);
+            }
+        }
+        return $clean;
+    }
+
+    public function sanitize_federal_settings_2026($input)
+    {
+        return $this->sanitize_group_2026($input, $this->defaults_federal_2026());
+    }
+
+    public function sanitize_state_settings_2026($input)
+    {
+        $input = is_array($input) ? $input : [];
+        $clean = [];
+        foreach ($this->defaults_states_2026() as $code => $defaults) {
+            $clean[$code] = $this->sanitize_group_2026(isset($input[$code]) ? $input[$code] : [], $defaults);
+        }
+        return $clean;
+    }
+
+    /** Sort table rows by their limit column, rows without a limit last. */
+    private function sort_rows_2026($rows, $limit_col)
+    {
+        usort($rows, function ($a, $b) use ($limit_col) {
+            $la = $a[$limit_col] === '' ? INF : floatval($a[$limit_col]);
+            $lb = $b[$limit_col] === '' ? INF : floatval($b[$limit_col]);
+            return $la <=> $lb;
+        });
+        return $rows;
+    }
+
+    private function render_test_edition_notice()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ustc_test_reseed']) && check_admin_referer('ustc_test_reseed')) {
+            $this->maybe_seed_test_options(true);
+            echo '<div class="notice notice-success"><p>' . esc_html__('Live 2025 settings copied into the test edition.', 'ustc2025') . '</p></div>';
+        }
+        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('TEST EDITION.', 'ustc2025') . '</strong> ';
+        echo esc_html(sprintf(__('Settings here are separate from the live plugin and do not affect it. Shortcode: [%s]. On first run the live 2025 settings were copied here.', 'ustc2025'), $this->shortcode_tag)) . '</p>';
+        echo '<form method="post">';
+        wp_nonce_field('ustc_test_reseed');
+        echo '<p><button type="submit" class="button" name="ustc_test_reseed" value="1">' . esc_html__('Copy live 2025 settings again (overwrites test 2025 settings)', 'ustc2025') . '</button></p>';
+        echo '</form></div>';
+    }
+
+    private function render_admin_2026($active_tab)
+    {
+        $labels = $this->field_labels_2026();
+        if ($active_tab === 'federal') {
+            $settings = $this->get_federal_settings_2026();
+            echo '<div class="ustc2025-card">';
+            echo '<form method="post" action="options.php">';
+            settings_fields($this->group_prefix . '_federal_2026_group');
+            echo '<div class="ustc2025-header">' . esc_html__('Federal settings - 2026', 'ustc2025') . '</div>';
+            echo '<p>' . esc_html__('Resident: taxable = total income - standard deduction. Non-resident: taxable = total income - state withholding. Same brackets for both.', 'ustc2025') . '</p>';
+            $this->render_fields_2026($this->option_federal_2026, null, $settings, $labels);
+            submit_button();
+            echo '</form>';
+            echo '</div>';
+        } else {
+            $settings = $this->get_state_settings_2026();
+            $meta = $this->meta_2026();
+            $notes = $this->notes_2026();
+            $state_tab = isset($_GET['state_tab']) ? sanitize_text_field($_GET['state_tab']) : $this->states_info[0]['code'];
+            echo '<div class="ustc2025-card">';
+            echo '<div class="ustc2025-header">' . esc_html__('State settings - 2026', 'ustc2025') . '</div>';
+            echo '<nav class="ustc2025-tab-nav">';
+            foreach ($this->states_info as $state) {
+                $url = add_query_arg(['page' => $this->menu_slug, 'year' => 2026, 'tab' => 'states', 'state_tab' => $state['code']], admin_url('admin.php'));
+                echo '<a class="' . ($state_tab === $state['code'] ? 'active' : '') . '" href="' . esc_url($url) . '">' . esc_html($state['name']) . '</a>';
+            }
+            echo '</nav>';
+            echo '<form method="post" action="options.php">';
+            settings_fields($this->group_prefix . '_state_2026_group');
+            foreach ($this->states_info as $state) {
+                $code = $state['code'];
+                $style = $state_tab === $code ? '' : ' style="display:none;"';
+                echo '<div class="ustc2025-state-tab" id="ustc-tab-2026-' . esc_attr($code) . '"' . $style . '>';
+                echo '<h3>' . esc_html($state['name']) . '</h3>';
+                if ($meta[$code]['method'] === 'none') {
+                    echo '<p>' . esc_html__('No state income tax: full refund of state withholding.', 'ustc2025') . '</p>';
+                } else {
+                    if (isset($settings[$code]['full_refund_gross'])) {
+                        $cmp = $meta[$code]['full_refund_compare'] === 'lt' ? '<' : '<=';
+                        $who = $meta[$code]['full_refund_resident_only'] ? __('residents only', 'ustc2025') : __('residents and non-residents', 'ustc2025');
+                        echo '<p>' . esc_html(sprintf(__('Full refund when total income %1$s threshold (%2$s).', 'ustc2025'), $cmp, $who)) . '</p>';
+                    }
+                    if (isset($notes[$code])) {
+                        echo '<p><em>' . esc_html($notes[$code]) . '</em></p>';
+                    }
+                    $this->render_fields_2026($this->option_state_2026, $code, $settings[$code], $labels);
+                }
+                echo '</div>';
+            }
+            submit_button();
+            echo '</form>';
+            echo '</div>';
+        }
+        $this->render_table_script_2026();
+    }
+
+    /** Render scalar inputs and editable tables for one 2026 settings group. */
+    private function render_fields_2026($option, $code, $values, $labels)
+    {
+        $base = $code === null ? $option : $option . '[' . $code . ']';
+        $col_labels = $this->column_labels_2026();
+        echo '<div class="ustc2025-row">';
+        foreach ($values as $key => $value) {
+            if (is_array($value)) {
+                continue;
+            }
+            $label = isset($labels[$key]) ? $labels[$key] : $key;
+            echo '<div class="ustc2025-col"><label>' . esc_html($label) . '</label><br />';
+            echo '<input type="number" step="any" name="' . esc_attr($base . '[' . $key . ']') . '" value="' . esc_attr($value) . '" /></div>';
+        }
+        echo '</div>';
+        foreach ($values as $key => $rows) {
+            if (!is_array($rows)) {
+                continue;
+            }
+            $columns = !empty($rows) ? array_keys($rows[0]) : ['up_to', 'rate'];
+            $name = $base . '[' . $key . ']';
+            echo '<div class="ustc2025-brackets">';
+            echo '<h4>' . esc_html(isset($labels[$key]) ? $labels[$key] : $key) . '</h4>';
+            echo '<table class="widefat fixed ustc-table-2026" cellspacing="0" data-name="' . esc_attr($name) . '" data-columns="' . esc_attr(implode(',', $columns)) . '"><thead><tr>';
+            foreach ($columns as $c) {
+                echo '<th>' . esc_html(isset($col_labels[$c]) ? $col_labels[$c] : $c) . '</th>';
+            }
+            echo '<th>' . esc_html__('Actions', 'ustc2025') . '</th></tr></thead><tbody>';
+            foreach (array_values($rows) as $i => $row) {
+                echo '<tr>';
+                foreach ($columns as $c) {
+                    echo '<td><input type="number" step="any" name="' . esc_attr($name . '[' . $i . '][' . $c . ']') . '" value="' . esc_attr(isset($row[$c]) ? $row[$c] : '') . '" /></td>';
+                }
+                echo '<td><button type="button" class="button link-delete ustc-remove-row-2026">' . esc_html__('Remove', 'ustc2025') . '</button></td></tr>';
+            }
+            echo '</tbody></table>';
+            echo '<p><button type="button" class="button ustc-add-row-2026">' . esc_html__('Add row', 'ustc2025') . '</button></p>';
+            echo '</div>';
+        }
+    }
+
+    private function render_table_script_2026()
+    {
+        $remove = esc_js(__('Remove', 'ustc2025'));
+        echo "<script>
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('ustc-remove-row-2026')) {
+        var tr = e.target.closest('tr');
+        if (tr) { tr.remove(); }
+    }
+    if (e.target.classList.contains('ustc-add-row-2026')) {
+        var table = e.target.closest('.ustc2025-brackets').querySelector('table.ustc-table-2026');
+        if (!table) { return; }
+        var name = table.getAttribute('data-name');
+        var cols = table.getAttribute('data-columns').split(',');
+        var idx = 'n' + Date.now();
+        var tr = document.createElement('tr');
+        cols.forEach(function (c) {
+            var td = document.createElement('td');
+            var input = document.createElement('input');
+            input.type = 'number';
+            input.step = 'any';
+            input.name = name + '[' + idx + '][' + c + ']';
+            td.appendChild(input);
+            tr.appendChild(td);
+        });
+        var td = document.createElement('td');
+        td.innerHTML = '<button type=\"button\" class=\"button link-delete ustc-remove-row-2026\">{$remove}</button>';
+        tr.appendChild(td);
+        table.querySelector('tbody').appendChild(tr);
+    }
+});
+</script>";
+    }
+
     public function render_admin_page()
     {
         if (!current_user_can('manage_options')) {
@@ -855,19 +1377,34 @@ JS;
         }
 
         $active_tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : 'federal';
+        $admin_year = $this->normalize_year(isset($_GET['year']) ? $_GET['year'] : self::DEFAULT_YEAR);
         echo '<div class="wrap">';
-        echo '<h1>' . esc_html__('US Tax Calculator 2025', 'ustc2025') . '</h1>';
-        echo '<nav class="ustc2025-tab-nav">';
-        echo '<a class="' . ($active_tab === 'federal' ? 'active' : '') . '" href="?page=ustc2025&tab=federal">' . esc_html__('Federal settings', 'ustc2025') . '</a>';
-        echo '<a class="' . ($active_tab === 'states' ? 'active' : '') . '" href="?page=ustc2025&tab=states">' . esc_html__('State settings', 'ustc2025') . '</a>';
-        echo '<a class="' . ($active_tab === 'control' ? 'active' : '') . '" href="?page=ustc2025&tab=control">' . esc_html__('Control / Manual Check', 'ustc2025') . '</a>';
+        echo '<h1>' . esc_html($this->menu_title) . '</h1>';
+        if ($this->edition === 'test') {
+            $this->render_test_edition_notice();
+        }
+
+        echo '<nav class="ustc2025-tab-nav ustc2025-year-nav">';
+        foreach (self::YEARS as $y) {
+            $url = add_query_arg(['page' => $this->menu_slug, 'year' => $y, 'tab' => $active_tab], admin_url('admin.php'));
+            echo '<a class="' . ($admin_year === $y ? 'active' : '') . '" href="' . esc_url($url) . '">' . esc_html(sprintf(__('Tax year %d', 'ustc2025'), $y)) . '</a>';
+        }
         echo '</nav>';
 
-        if ($active_tab === 'federal') {
+        echo '<nav class="ustc2025-tab-nav">';
+        foreach (['federal' => __('Federal settings', 'ustc2025'), 'states' => __('State settings', 'ustc2025'), 'control' => __('Control / Manual Check', 'ustc2025')] as $tab_key => $tab_label) {
+            $url = add_query_arg(['page' => $this->menu_slug, 'year' => $admin_year, 'tab' => $tab_key], admin_url('admin.php'));
+            echo '<a class="' . ($active_tab === $tab_key ? 'active' : '') . '" href="' . esc_url($url) . '">' . esc_html($tab_label) . '</a>';
+        }
+        echo '</nav>';
+
+        if ($admin_year === 2026 && $active_tab !== 'control') {
+            $this->render_admin_2026($active_tab);
+        } elseif ($active_tab === 'federal') {
             $settings = $this->get_federal_settings();
             echo '<div class="ustc2025-card">';
             echo '<form method="post" action="options.php">';
-            settings_fields('ustc2025_federal_group');
+            settings_fields($this->group_prefix . '_federal_group');
             echo '<div class="ustc2025-header">' . esc_html__('Federal settings', 'ustc2025') . '</div>';
             echo '<p><label>' . esc_html__('Standard deduction (USD)', 'ustc2025') . '</label><br />';
             echo '<input type="number" name="' . esc_attr($this->option_federal) . '[std_deduction]" value="' . esc_attr($settings['std_deduction']) . '" step="0.01" min="0"></p>';
@@ -876,20 +1413,21 @@ JS;
             echo '</div>';
         } elseif ($active_tab === 'states') {
             $settings = $this->get_state_settings();
-            $state_tab = isset($_GET['state_tab']) ? sanitize_text_field($_GET['state_tab']) : $this->states_info[0]['code'];
+            $states_2025 = $this->states_for_year(2025);
+            $state_tab = isset($_GET['state_tab']) ? sanitize_text_field($_GET['state_tab']) : $states_2025[0]['code'];
             echo '<div class="ustc2025-card">';
             echo '<div class="ustc2025-header">' . esc_html__('State settings', 'ustc2025') . '</div>';
             echo '<nav class="ustc2025-tab-nav">';
-            foreach ($this->states_info as $state) {
+            foreach ($states_2025 as $state) {
                 $active = $state_tab === $state['code'] ? 'active' : '';
-                $url = add_query_arg(['page' => 'ustc2025', 'tab' => 'states', 'state_tab' => $state['code']], admin_url('admin.php'));
+                $url = add_query_arg(['page' => $this->menu_slug, 'year' => 2025, 'tab' => 'states', 'state_tab' => $state['code']], admin_url('admin.php'));
                 echo '<a class="' . esc_attr($active) . '" href="' . esc_url($url) . '">' . esc_html($state['name']) . '</a>';
             }
             echo '</nav>';
             echo '<form method="post" action="options.php">';
-            settings_fields('ustc2025_state_group');
+            settings_fields($this->group_prefix . '_state_group');
 
-            foreach ($this->states_info as $state) {
+            foreach ($states_2025 as $state) {
                 $code = $state['code'];
                 $state_settings = isset($settings[$code]) ? $settings[$code] : [];
                 $style = $state_tab === $code ? '' : 'style="display:none;"';
@@ -1156,7 +1694,7 @@ JS;
             echo ob_get_clean();
             echo '</div>';
         } else {
-            $this->render_control_tool();
+            $this->render_control_tool($admin_year);
         }
         echo '</div>';
     }
@@ -1205,11 +1743,9 @@ JS;
         return $html;
     }
 
-    private function render_control_tool()
+    private function render_control_tool($admin_year = self::DEFAULT_YEAR)
     {
-        $state_settings = $this->get_state_settings();
-        $federal_settings = $this->get_federal_settings();
-
+        $year = $this->normalize_year(isset($_POST['ustc_control_year']) ? $_POST['ustc_control_year'] : $admin_year);
         $gross = isset($_POST['ustc_control_gross']) ? floatval($_POST['ustc_control_gross']) : '';
         $fwh = isset($_POST['ustc_control_fwh']) ? floatval($_POST['ustc_control_fwh']) : '';
         $swh = isset($_POST['ustc_control_swh']) ? floatval($_POST['ustc_control_swh']) : '';
@@ -1220,6 +1756,11 @@ JS;
         echo '<div class="ustc2025-header">' . esc_html__('Control / Manual Check', 'ustc2025') . '</div>';
         echo '<form method="post">';
         echo '<div class="ustc2025-row">';
+        echo '<div class="ustc2025-col"><label>' . esc_html__('Tax year', 'ustc2025') . '</label><select name="ustc_control_year" required>';
+        foreach (self::YEARS as $y) {
+            echo '<option value="' . esc_attr($y) . '"' . selected($year, $y, false) . '>' . esc_html($y) . '</option>';
+        }
+        echo '</select></div>';
         echo '<div class="ustc2025-col"><label>' . esc_html__('Gross income', 'ustc2025') . '</label><input type="number" name="ustc_control_gross" step="0.01" required value="' . esc_attr($gross) . '" /></div>';
         echo '<div class="ustc2025-col"><label>' . esc_html__('Federal withholding', 'ustc2025') . '</label><input type="number" name="ustc_control_fwh" step="0.01" required value="' . esc_attr($fwh) . '" /></div>';
         echo '<div class="ustc2025-col"><label>' . esc_html__('State withholding', 'ustc2025') . '</label><input type="number" name="ustc_control_swh" step="0.01" required value="' . esc_attr($swh) . '" /></div>';
@@ -1239,17 +1780,20 @@ JS;
         echo '</form>';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ustc_control_gross'])) {
-            $federal = $this->calculate_federal($gross, $fwh, $swh, $residency, $federal_settings);
-            $state_result = $this->calculate_state($state, $gross, $swh, $residency, $this->get_state_settings_by_name($state, $state_settings), $federal);
+            $federal = $this->calculate_federal_for_year($year, $gross, $fwh, $swh, $residency);
+            $state_result = $this->calculate_state_for_year($year, $state, $gross, $swh, $residency, $federal);
             echo '<div class="ustc2025-breakdown">';
+            echo '<p><strong>' . esc_html(sprintf(__('Tax year %d', 'ustc2025'), $year)) . '</strong></p>';
             echo '<h4>' . esc_html__('Federal breakdown', 'ustc2025') . '</h4>';
             echo wp_kses_post($this->format_breakdown($federal['breakdown']));
             echo '<p><strong>' . esc_html__('Tax', 'ustc2025') . ':</strong> ' . esc_html(number_format($federal['tax'], 2)) . '</p>';
             echo '<p><strong>' . esc_html__('Difference', 'ustc2025') . ':</strong> ' . esc_html(number_format($federal['tax_diff'], 2)) . '</p>';
+            echo '<p><strong>' . esc_html($this->get_result_label('federal', $federal['tax_diff'])) . '</strong> ' . $this->format_result_message($federal['tax_diff']) . '</p>';
             echo '<h4>' . esc_html__('State breakdown', 'ustc2025') . '</h4>';
             echo wp_kses_post($this->format_breakdown($state_result['breakdown']));
             echo '<p><strong>' . esc_html__('Tax', 'ustc2025') . ':</strong> ' . esc_html(number_format($state_result['tax'], 2)) . '</p>';
             echo '<p><strong>' . esc_html__('Difference', 'ustc2025') . ':</strong> ' . esc_html(number_format($state_result['tax_diff'], 2)) . '</p>';
+            echo '<p><strong>' . esc_html($this->get_result_label('state', $state_result['tax_diff'], !empty($state_result['na']))) . '</strong> ' . $this->format_result_message($state_result['tax_diff'], !empty($state_result['na'])) . '</p>';
             echo '</div>';
         }
         echo '</div>';
@@ -1270,8 +1814,10 @@ JS;
 
     public function render_shortcode($atts)
     {
-        $state_settings = $this->get_state_settings();
-        $federal_settings = $this->get_federal_settings();
+        // Only handle a submission meant for this edition (live and test can share a page).
+        $posted_instance = isset($_POST['ustc_instance']) ? sanitize_text_field($_POST['ustc_instance']) : 'live';
+        $is_submit = $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ustc_calculate']) && $posted_instance === $this->edition;
+        $year = $this->normalize_year(isset($_POST['TaxYear']) && $posted_instance === $this->edition ? $_POST['TaxYear'] : self::DEFAULT_YEAR);
         $gross = isset($_POST['GrossIncome']) ? floatval($_POST['GrossIncome']) : '';
         $fwh = isset($_POST['FederalWithholding']) ? floatval($_POST['FederalWithholding']) : '';
         $swh = isset($_POST['StateWithholding']) ? floatval($_POST['StateWithholding']) : '';
@@ -1280,9 +1826,16 @@ JS;
         ob_start();
         echo '<div class="ustc2025-wrapper">';
         echo '<div class="ustc2025-card ustc2025-form">';
-        echo '<div class="ustc2025-form-header">' . esc_html__('US Tax Refund Calculator', 'ustc2025') . '</div>';
+        echo '<div class="ustc2025-form-header">' . esc_html__('US Tax Refund Calculator', 'ustc2025') . ($this->edition === 'test' ? ' (TEST)' : '') . '</div>';
         echo '<form method="post">';
+        echo '<input type="hidden" name="ustc_instance" value="' . esc_attr($this->edition) . '" />';
         echo '<div class="ustc2025-form-grid">';
+        echo '<div class="ustc2025-field"><label>' . esc_html__('Tax year', 'ustc2025') . '</label>';
+        echo '<select name="TaxYear" required>';
+        foreach (self::YEARS as $y) {
+            echo '<option value="' . esc_attr($y) . '"' . selected($year, $y, false) . '>' . esc_html($y) . '</option>';
+        }
+        echo '</select></div>';
         echo '<div class="ustc2025-field"><label>' . esc_html__('Total income (USD)', 'ustc2025') . '</label>';
         echo '<input type="number" name="GrossIncome" step="0.01" min="0" required value="' . esc_attr($gross) . '" /></div>';
         echo '<div class="ustc2025-field"><label>' . esc_html__('Federal withholding (USD)', 'ustc2025') . '</label>';
@@ -1307,12 +1860,11 @@ JS;
         echo '</form>';
         echo '</div>';
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ustc_calculate'])) {
-            $federal_resident = $this->calculate_federal($gross, $fwh, $swh, 'resident', $federal_settings);
-            $federal_nonresident = $this->calculate_federal($gross, $fwh, $swh, 'nonresident', $federal_settings);
-            $selected_state_settings = $this->get_state_settings_by_name($state, $state_settings);
-            $state_resident = $this->calculate_state($state, $gross, $swh, 'resident', $selected_state_settings, $federal_resident);
-            $state_nonresident = $this->calculate_state($state, $gross, $swh, 'nonresident', $selected_state_settings, $federal_nonresident);
+        if ($is_submit) {
+            $federal_resident = $this->calculate_federal_for_year($year, $gross, $fwh, $swh, 'resident');
+            $federal_nonresident = $this->calculate_federal_for_year($year, $gross, $fwh, $swh, 'nonresident');
+            $state_resident = $this->calculate_state_for_year($year, $state, $gross, $swh, 'resident', $federal_resident);
+            $state_nonresident = $this->calculate_state_for_year($year, $state, $gross, $swh, 'nonresident', $federal_nonresident);
 
             $state_resident = !empty($state_resident) ? $state_resident : $state_nonresident;
             $state_nonresident = !empty($state_nonresident) ? $state_nonresident : $state_resident;
@@ -1335,13 +1887,16 @@ JS;
         $html = '<div class="ustc2025-card ustc2025-column">';
         $html .= '<h3>' . esc_html($title) . '</h3>';
         $html .= '<p><strong>' . esc_html($this->get_result_label('federal', $federal['tax_diff'])) . '</strong> ' . $this->format_result_message($federal['tax_diff']) . '</p>';
-        $html .= '<p><strong>' . esc_html($this->get_result_label('state', $state['tax_diff'])) . '</strong> ' . $this->format_result_message($state['tax_diff'], $state['na'] ?? false) . '</p>';
+        $html .= '<p><strong>' . esc_html($this->get_result_label('state', $state['tax_diff'], !empty($state['na']))) . '</strong> ' . $this->format_result_message($state['tax_diff'], !empty($state['na'])) . '</p>';
         $html .= '</div>';
         return $html;
     }
 
-    private function get_result_label($type, $tax_diff)
+    private function get_result_label($type, $tax_diff, $is_na = false)
     {
+        if ($is_na) {
+            return $type === 'federal' ? __('Federal Tax:', 'ustc2025') : __('State Tax:', 'ustc2025');
+        }
         $is_refund = $tax_diff < 0;
 
         if ($type === 'federal') {
@@ -1360,6 +1915,31 @@ JS;
         $message = $tax_diff > 0 ? __('', 'ustc2025') : __('', 'ustc2025');
         $amount = number_format(ceil(abs($tax_diff)), 0);
         return '<span class="' . esc_attr($class) . '">' . esc_html($message . ' ' . $amount . ' USD') . '</span>';
+    }
+
+    private function calculate_federal_for_year($year, $gross, $federal_withholding, $state_withholding, $residency)
+    {
+        if ($year === 2026) {
+            return $this->calculate_federal_2026($gross, $federal_withholding, $state_withholding, $residency, $this->get_federal_settings_2026());
+        }
+        return $this->calculate_federal($gross, $federal_withholding, $state_withholding, $residency, $this->get_federal_settings());
+    }
+
+    private function calculate_state_for_year($year, $state_name, $gross, $withholding, $residency, $federal_result)
+    {
+        $code = $this->get_state_code_by_name($state_name);
+        if ($code === '') {
+            return ['tax' => 0, 'tax_diff' => 0, 'breakdown' => [__('Unknown state.', 'ustc2025')], 'na' => true];
+        }
+        if ($year === 2026) {
+            $all = $this->get_state_settings_2026();
+            return $this->calculate_state_2026($code, $gross, $withholding, $residency, $all[$code], $federal_result);
+        }
+        if (in_array($code, $this->states_new_in_2026, true)) {
+            return ['tax' => 0, 'tax_diff' => 0, 'breakdown' => [sprintf(__('No %1$d rules for %2$s.', 'ustc2025'), $year, $state_name)], 'na' => true];
+        }
+        $settings = $this->get_state_settings();
+        return $this->calculate_state($state_name, $gross, $withholding, $residency, $this->get_state_settings_by_name($state_name, $settings), $federal_result);
     }
 
     private function calculate_federal($gross, $federal_withholding, $state_withholding, $residency, $settings)
