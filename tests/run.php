@@ -147,7 +147,146 @@ if (in_array('--record-baseline', $argv, true)) {
     exit(0);
 }
 
+/** Run one scenario through the same path as the frontend. */
+function ustc_run($year, $state_name, $residency, $gross, $swh, $fwh)
+{
+    $federal = T::call('calculate_federal_for_year', $year, $gross, $fwh, $swh, $residency);
+    $state = T::call('calculate_state_for_year', $year, $state_name, $gross, $swh, $residency, $federal);
+    return ['federal' => $federal, 'state' => $state];
+}
+
+/** "refund 63" / "owe 160" as the result column would show it. */
+function ustc_display($diff)
+{
+    $label = T::call('get_result_label', 'state', $diff);
+    $amount = trim(str_replace('USD', '', strip_tags(T::call('format_result_message', $diff))));
+    return (strpos($label, 'Refund') !== false ? 'refund ' : 'owe ') . str_replace(',', '', $amount);
+}
+
+function ustc_state_name($code)
+{
+    foreach (ustc_prop('states_info') as $st) {
+        if ($st['code'] === $code) {
+            return $st['name'];
+        }
+    }
+    throw new RuntimeException("Unknown state $code");
+}
+
+/** Expected 2026 values from the task (residency null = check both). */
+function ustc_check_expected_2026()
+{
+    $cases = [
+        // [what, code, residency, G, state W, federal W, tax, Rez, display]
+        ['state', 'NJ', null, 30000, 500, 0, 437.50, -62.50, 'refund 63'],
+        ['state', 'OH', null, 20000, 300, 0, 0, -300, 'refund 300'],
+        ['state', 'OH', null, 40000, 500, 0, 659.625, 159.625, 'owe 160'],
+        ['state', 'MT', 'resident', 20000, 500, 0, 183.30, -316.70, 'refund 317'],
+        ['state', 'MT', 'nonresident', 20000, 500, 0, 916.50, 416.50, 'owe 417'],
+        ['state', 'UT', 'resident', 30000, 1000, 0, 515.952, -484.048, 'refund 484'],
+        ['state', 'UT', 'nonresident', 30000, 1000, 0, 1335.00, 335.00, 'owe 335'],
+        ['state', 'ID', 'resident', 30000, 600, 0, 491.717, -108.283, 'refund 108'],
+        ['state', 'SC', 'resident', 50000, 1500, 0, 857.50, -642.50, 'refund 643'],
+        ['state', 'SC', 'nonresident', 50000, 1500, 0, 1639.00, 139.00, 'owe 139'],
+        ['state', 'AL', null, 30000, 1000, 0, 1246.25, 246.25, 'owe 246'],
+        ['state', 'DE', 'nonresident', 8000, 100, 0, 0, -100, 'refund 100'],
+        ['state', 'PA', null, 6500, 200, 0, 0, -200, 'refund 200'],
+        ['state', 'PA', null, 10000, 300, 0, 307.00, 7.00, 'owe 7'],
+        ['federal', null, 'resident', 30000, 0, 2000, 1420.00, -580.00, 'refund 580'],
+        ['federal', null, 'nonresident', 30000, 500, 2000, 3292.00, 1292.00, 'owe 1292'],
+    ];
+    foreach ($cases as $c) {
+        [$what, $code, $res, $g, $swh, $fwh, $tax, $diff, $display] = $c;
+        foreach ($res === null ? ['resident', 'nonresident'] : [$res] as $r) {
+            $name = $code === null ? 'Texas' : ustc_state_name($code);
+            $out = ustc_run(2026, $name, $r, $g, $swh, $fwh)[$what];
+            $label = "2026 expected $what " . ($code ?? '') . " $r G=$g";
+            T::check("$label tax", T::near($out['tax'], $tax), 'got ' . $out['tax'] . ", expected $tax");
+            T::check("$label Rez", T::near($out['tax_diff'], $diff), 'got ' . $out['tax_diff'] . ", expected $diff");
+            $shown = ustc_display($out['tax_diff']);
+            T::check("$label display", $shown === $display, "got '$shown', expected '$display'");
+            T::check("$label breakdown", !empty($out['breakdown']));
+        }
+    }
+}
+
+/** Properties every 2026 result must have, for every state. */
+function ustc_check_invariants_2026()
+{
+    $incomes = [0, 1, 5000, 9000, 9400, 10000, 15000, 16100, 26050, 30000, 60000, 120000, 300000, 1000000];
+    foreach (ustc_prop('states_info') as $st) {
+        foreach (['resident', 'nonresident'] as $r) {
+            foreach ($incomes as $g) {
+                $swh = $g * 0.03;
+                $out = ustc_run(2026, $st['name'], $r, $g, $swh, $g * 0.08);
+                $state = $out['state'];
+                $label = "2026 {$st['code']} $r G=$g";
+                T::check("$label not N/A", empty($state['na']));
+                T::check("$label tax >= 0", $state['tax'] >= 0 && is_finite($state['tax']), 'tax ' . $state['tax']);
+                T::check("$label Rez = tax - W", T::near($state['tax_diff'], $state['tax'] - $swh));
+                T::check("$label breakdown", count($state['breakdown']) >= 2);
+                T::check("$label federal tax >= 0", $out['federal']['tax'] >= 0);
+            }
+        }
+    }
+    // Tax grows with income (sanity on brackets), checked on a coarse grid.
+    foreach (ustc_prop('states_info') as $st) {
+        foreach (['resident', 'nonresident'] as $r) {
+            $prev = -1;
+            foreach ([50000, 100000, 200000, 400000, 800000] as $g) {
+                $tax = ustc_run(2026, $st['name'], $r, $g, 0, 0)['state']['tax'];
+                T::check("2026 {$st['code']} $r tax non-decreasing at G=$g", $tax >= $prev - 1e-9, "$prev -> $tax");
+                $prev = $tax;
+            }
+        }
+    }
+}
+
+/** 2025: states without 2025 rules show N/A; all others do not. */
+function ustc_check_na_2025()
+{
+    foreach (ustc_prop('states_info') as $st) {
+        $out = ustc_run(2025, $st['name'], 'resident', 30000, 900, 2400);
+        $expect_na = in_array($st['code'], ['KS', 'NM', 'WV'], true);
+        T::check("2025 {$st['code']} N/A = " . ($expect_na ? 'yes' : 'no'), !empty($out['state']['na']) === $expect_na);
+    }
+}
+
+/** Saving the untouched 2026 admin forms must keep every default value. */
+function ustc_check_settings_2026()
+{
+    $stringify = function ($v) use (&$stringify) {
+        return is_array($v) ? array_map($stringify, $v) : (string) $v;
+    };
+    $defaults = T::call('defaults_states_2026');
+    $clean = T::$obj->sanitize_state_settings_2026($stringify($defaults));
+    T::check('2026 state settings survive a form round trip', $clean == $defaults);
+    $fed = T::call('defaults_federal_2026');
+    T::check('2026 federal settings survive a form round trip', T::$obj->sanitize_federal_settings_2026($stringify($fed)) == $fed);
+
+    $labels = T::call('field_labels_2026');
+    $col_labels = T::call('column_labels_2026');
+    foreach ($defaults as $code => $fields) {
+        foreach ($fields as $key => $value) {
+            T::check("2026 admin label for $code.$key", isset($labels[$key]));
+            if (is_array($value)) {
+                foreach (array_keys($value[0]) as $col) {
+                    T::check("2026 admin column label for $code.$key.$col", isset($col_labels[$col]));
+                }
+            }
+        }
+    }
+    $meta = T::call('meta_2026');
+    foreach (ustc_prop('states_info') as $st) {
+        T::check("2026 defaults and meta for {$st['code']}", isset($defaults[$st['code']], $meta[$st['code']]));
+    }
+}
+
 ustc_check_baseline();
+ustc_check_na_2025();
+ustc_check_settings_2026();
+ustc_check_expected_2026();
+ustc_check_invariants_2026();
 
 echo sprintf("\n%d passed, %d failed\n", T::$passes, T::$failures);
 exit(T::$failures > 0 ? 1 : 0);
