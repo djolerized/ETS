@@ -1906,6 +1906,16 @@ document.addEventListener('click', function (e) {
         return $is_refund ? __('State Tax Refund:', 'ustc2025') : __('State Tax Owed:', 'ustc2025');
     }
 
+    /**
+     * Whole dollars for display: half up on the absolute value (0.01-0.49 down,
+     * 0.50-0.99 up). Rounding to 6 decimals first removes float noise such as
+     * 0.29 + 0.21 = 0.49999999999999994, which must count as 0.50.
+     */
+    private function display_amount($tax_diff)
+    {
+        return round(round(abs((float) $tax_diff), 6), 0, PHP_ROUND_HALF_UP);
+    }
+
     private function format_result_message($tax_diff, $is_na = false)
     {
         if ($is_na) {
@@ -1913,7 +1923,7 @@ document.addEventListener('click', function (e) {
         }
         $class = $tax_diff > 0 ? 'ustc2025-owe' : 'ustc2025-refund';
         $message = $tax_diff > 0 ? __('', 'ustc2025') : __('', 'ustc2025');
-        $amount = number_format(ceil(abs($tax_diff)), 0);
+        $amount = number_format($this->display_amount($tax_diff), 0);
         return '<span class="' . esc_attr($class) . '">' . esc_html($message . ' ' . $amount . ' USD') . '</span>';
     }
 

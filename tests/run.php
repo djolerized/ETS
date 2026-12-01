@@ -331,6 +331,17 @@ function ustc_check_edges_2026()
     }
 }
 
+/** Display rounding: whole dollars, half up on the absolute value. */
+function ustc_check_rounding()
+{
+    $cases = [[0.01, 0], [0.49, 0], [0.5, 1], [0.99, 1], [-0.49, 0], [-0.5, 1], [62.5, 63], [-62.5, 63],
+        [484.048, 484], [-316.7, 317], [159.625, 160], [0.29 + 0.21, 1], [1299.4999, 1299], [1292, 1292]];
+    foreach ($cases as [$value, $expected]) {
+        $got = T::call('display_amount', $value);
+        T::check("display amount of $value", (float) $got === (float) $expected, "got $got, expected $expected");
+    }
+}
+
 if (!in_array('--no-run', $argv, true)) {
     ustc_check_baseline();
     ustc_check_na_2025();
@@ -338,6 +349,7 @@ if (!in_array('--no-run', $argv, true)) {
     ustc_check_expected_2026();
     ustc_check_invariants_2026();
     ustc_check_edges_2026();
+    ustc_check_rounding();
 
     echo sprintf("\n%d passed, %d failed\n", T::$passes, T::$failures);
     exit(T::$failures > 0 ? 1 : 0);
