@@ -356,17 +356,12 @@ function ustc_check_rounding()
  */
 function ustc_render($label, callable $fn, $get = [], $post = [])
 {
-    // Known since before 2026 work (not changed, 2025 admin only): Oregon's 2025
-    // defaults have no state_deduction/personal_credit keys, the generic admin row reads them.
-    $known = '/^Undefined array key "(state_deduction|personal_credit)"/';
     $_GET = $get;
     $_POST = $post;
     $_SERVER['REQUEST_METHOD'] = empty($post) ? 'GET' : 'POST';
     $problems = [];
-    set_error_handler(function ($no, $msg, $file, $line) use (&$problems, $known) {
-        if (!preg_match($known, $msg)) {
-            $problems[] = "$msg at line $line";
-        }
+    set_error_handler(function ($no, $msg, $file, $line) use (&$problems) {
+        $problems[] = "$msg at line $line";
         return true;
     });
     ob_start();
@@ -405,6 +400,16 @@ function ustc_check_rendering()
     $html = ustc_render('admin 2025 states', [$o, 'render_admin_page'], ['year' => 2025, 'tab' => 'states']);
     T::check('admin 2025 states do not list Kansas', strpos($html, 'ustc-tab-KS') === false);
     T::check('admin 2025 uses the original option', strpos($html, 'name="us_tax_calculator_states_2025[AL]') !== false);
+    T::check('admin 2025 Oregon shows its own fields', strpos($html, 'name="us_tax_calculator_states_2025[OR][or_resident_deduction]" value="2835"') !== false
+        && strpos($html, 'name="us_tax_calculator_states_2025[OR][or_personal_exemption]" value="256"') !== false);
+
+    // Saving the 2025 form keeps Oregon's fields, and the calculation uses the saved values.
+    $saved = T::$obj->sanitize_state_settings(['OR' => ['or_resident_deduction' => '3000', 'or_personal_exemption' => '300']]);
+    T::check('2025 Oregon fields survive a save', $saved['OR']['or_resident_deduction'] === 3000.0 && $saved['OR']['or_personal_exemption'] === 300.0);
+    $GLOBALS['ustc_test_options']['us_tax_calculator_states_2025'] = $saved;
+    $with_saved = ustc_run(2025, 'Oregon', 'resident', 60000, 1800, 4800)['state']['breakdown'];
+    unset($GLOBALS['ustc_test_options']['us_tax_calculator_states_2025']);
+    T::check('2025 Oregon uses saved deduction', strpos(implode("\n", $with_saved), 'OR resident deduction (3,000.00)') !== false);
 
     // Frontend: default year 2026 selected; N/A for a 2026-only state in 2025.
     $html = ustc_render('shortcode empty', function () use ($o) { return $o->render_shortcode([]); });

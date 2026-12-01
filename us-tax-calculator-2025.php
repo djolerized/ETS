@@ -505,6 +505,8 @@ class USTaxCalculator2025
                 ],
             ],
             'OR' => [
+                'state_deduction' => 0,
+                'personal_credit' => 0,
                 'or_resident_deduction' => 2835,
                 'or_personal_exemption' => 256,
                 'calculation_mode' => 'progressive_brackets',
@@ -846,6 +848,14 @@ JS;
 
             if (isset($defaults[$code]['ohio_tax_addon'])) {
                 $clean[$code]['ohio_tax_addon'] = isset($state_input['ohio_tax_addon']) ? floatval($state_input['ohio_tax_addon']) : floatval($defaults[$code]['ohio_tax_addon']);
+            }
+
+            if (isset($defaults[$code]['or_resident_deduction'])) {
+                $clean[$code]['or_resident_deduction'] = isset($state_input['or_resident_deduction']) ? floatval($state_input['or_resident_deduction']) : floatval($defaults[$code]['or_resident_deduction']);
+            }
+
+            if (isset($defaults[$code]['or_personal_exemption'])) {
+                $clean[$code]['or_personal_exemption'] = isset($state_input['or_personal_exemption']) ? floatval($state_input['or_personal_exemption']) : floatval($defaults[$code]['or_personal_exemption']);
             }
 
             if (isset($defaults[$code]['illinois_deduction'])) {
@@ -1534,6 +1544,13 @@ document.addEventListener('click', function (e) {
                     $ohio_tax_addon = isset($state_settings['ohio_tax_addon']) ? $state_settings['ohio_tax_addon'] : '';
                     echo '<div class="ustc2025-col"><label>' . esc_html__('Ohio deduction (USD)', 'ustc2025') . '</label><input type="number" step="0.01" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][ohio_deduction]" value="' . esc_attr($ohio_deduction) . '" /></div>';
                     echo '<div class="ustc2025-col"><label>' . esc_html__('Ohio tax addon (USD)', 'ustc2025') . '</label><input type="number" step="0.01" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][ohio_tax_addon]" value="' . esc_attr($ohio_tax_addon) . '" /></div>';
+                    echo '<input type="hidden" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][state_deduction]" value="' . esc_attr($state_settings['state_deduction']) . '" />';
+                    echo '<input type="hidden" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][personal_credit]" value="' . esc_attr($state_settings['personal_credit']) . '" />';
+                } elseif ($code === 'OR') {
+                    $or_resident_deduction = isset($state_settings['or_resident_deduction']) ? $state_settings['or_resident_deduction'] : '';
+                    $or_personal_exemption = isset($state_settings['or_personal_exemption']) ? $state_settings['or_personal_exemption'] : '';
+                    echo '<div class="ustc2025-col"><label>' . esc_html__('Oregon resident deduction (USD)', 'ustc2025') . '</label><input type="number" step="0.01" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][or_resident_deduction]" value="' . esc_attr($or_resident_deduction) . '" /></div>';
+                    echo '<div class="ustc2025-col"><label>' . esc_html__('Oregon personal exemption credit (USD)', 'ustc2025') . '</label><input type="number" step="0.01" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][or_personal_exemption]" value="' . esc_attr($or_personal_exemption) . '" /></div>';
                     echo '<input type="hidden" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][state_deduction]" value="' . esc_attr($state_settings['state_deduction']) . '" />';
                     echo '<input type="hidden" name="' . esc_attr($this->option_state) . '[' . esc_attr($code) . '][personal_credit]" value="' . esc_attr($state_settings['personal_credit']) . '" />';
                 } elseif ($code === 'IL') {

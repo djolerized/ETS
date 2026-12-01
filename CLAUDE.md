@@ -132,5 +132,5 @@ Live: copy `us-tax-calculator-2025.php` into `wp-content/plugins/<folder>/` (rep
 - **Rate formats**: state rates are percentages in both years. Federal rates are decimals in 2025 (hardcoded in `calculate_federal()`) and percentages in 2026 settings.
 - **2025 state methods** have inconsistent signatures (some take `&$breakdown`), and 2025 uses `apply_brackets()` (single row + `base_tax`). Leave them as they are unless asked.
 - **2025 generic fallback** in `calculate_state()` handles AZ, MA, MI, NC and NJ. `new_jersey_tax()` is dead code. In the 2025 generic path the credit is subtracted from `tax_diff` without a floor.
-- **Known 2025 admin notice (pre-existing)**: Oregon's 2025 defaults lack `state_deduction`/`personal_credit`, so the 2025 States tab emits "Undefined array key" notices for Oregon. Calculation is not affected.
+- **Oregon 2025** is calculated from `or_resident_deduction` and `or_personal_exemption`. Its admin tab edits those two fields, and `sanitize_state_settings()` keeps them. The 2025 sanitizer drops any custom key it does not list explicitly, so a new 2025 custom field needs a line there too.
 - **Settings forms post all states at once** (hidden tabs). A state missing from the form is reset to defaults by the sanitizer.
