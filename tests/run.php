@@ -134,12 +134,39 @@ function ustc_check_baseline()
 
 /**
  * The only 2025 differences the task allows. Returns a reason string when the
- * difference is allowed (and the new value is what the fix should produce), null otherwise.
- * Filled in together with the 2025 fixes.
+ * difference is allowed AND the new value is exactly what the fix must produce;
+ * null otherwise (then the value must equal the baseline).
  */
 function ustc_baseline_allowed_change($code, $res, $g, $field, $exp, $got)
 {
+    // Idaho: sign of the result flipped from W - tax to tax - W.
+    if ($code === 'ID' && $field === 'state_diff' && T::near($got[$field], -$exp[$field])) {
+        return 'Idaho sign';
+    }
+    // Ohio: no 342 add-on when taxable income (G - 2400) is at most 26,050.
+    if ($code === 'OH' && $g - 2400 <= 26050 && in_array($field, ['state_tax', 'state_diff'], true)
+        && T::near($got[$field], $exp[$field] - 342)) {
+        return 'Ohio 342 only above 26,050';
+    }
+    // Federal non-resident above 197,300 taxable: no baseline income reaches it
+    // (see ustc_check_federal_nr_2025), so nothing is allowed here.
     return null;
+}
+
+/** 2025 federal non-resident now taxes income above 197,300 at 32/35/37%. */
+function ustc_check_federal_nr_2025()
+{
+    // G 250,000, state W 7,500 -> taxable 242,500
+    // 1,192.50 + 4,386 + 12,072.50 + 22,548 + 32% x 45,200 (14,464) = 54,663
+    $f = T::call('calculate_federal_for_year', 2025, 250000, 0, 7500, 'nonresident');
+    T::check('2025 federal NR G=250000 tax', T::near($f['tax'], 54663), 'got ' . $f['tax']);
+    // Same as a resident with the same taxable income.
+    $r = T::call('calculate_federal', 242500 + 15750, 0, 0, 'resident', ['std_deduction' => 15750]);
+    T::check('2025 federal NR matches resident brackets', T::near($f['tax'], $r['tax']));
+    // G 700,000, W 0 -> into 37%.
+    $f = T::call('calculate_federal_for_year', 2025, 700000, 0, 0, 'nonresident');
+    $expected = 1192.5 + 4386 + 12072.5 + 22548 + 0.32 * 53225 + 0.35 * 375825 + 0.37 * 73650;
+    T::check('2025 federal NR G=700000 tax', T::near($f['tax'], $expected), 'got ' . $f['tax'] . ", expected $expected");
 }
 
 if (in_array('--record-baseline', $argv, true)) {
@@ -344,6 +371,7 @@ function ustc_check_rounding()
 
 if (!in_array('--no-run', $argv, true)) {
     ustc_check_baseline();
+    ustc_check_federal_nr_2025();
     ustc_check_na_2025();
     ustc_check_settings_2026();
     ustc_check_expected_2026();

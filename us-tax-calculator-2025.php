@@ -1966,24 +1966,17 @@ document.addEventListener('click', function (e) {
         if ($agi < 0) {
             $agi = 0;
         }
-        if ($residency === 'resident') {
-            $brackets = [
-                ['limit' => 11925, 'rate' => 0.10],
-                ['limit' => 48475, 'rate' => 0.12],
-                ['limit' => 103350, 'rate' => 0.22],
-                ['limit' => 197300, 'rate' => 0.24],
-                ['limit' => 250525, 'rate' => 0.32],
-                ['limit' => 626350, 'rate' => 0.35],
-                ['limit' => null, 'rate' => 0.37],
-            ];
-        } else {
-            $brackets = [
-                ['limit' => 11925, 'rate' => 0.10],
-                ['limit' => 48475, 'rate' => 0.12],
-                ['limit' => 103350, 'rate' => 0.22],
-                ['limit' => 197300, 'rate' => 0.24],
-            ];
-        }
+        // Same brackets for residents and non-residents (non-residents used to stop at 24%,
+        // leaving income above 197,300 untaxed).
+        $brackets = [
+            ['limit' => 11925, 'rate' => 0.10],
+            ['limit' => 48475, 'rate' => 0.12],
+            ['limit' => 103350, 'rate' => 0.22],
+            ['limit' => 197300, 'rate' => 0.24],
+            ['limit' => 250525, 'rate' => 0.32],
+            ['limit' => 626350, 'rate' => 0.35],
+            ['limit' => null, 'rate' => 0.37],
+        ];
         $tax_data = $this->progressive_tax($agi, $brackets);
         $breakdown = array_merge($breakdown, $tax_data['breakdown']);
         $tax = $tax_data['tax'];
@@ -3249,9 +3242,14 @@ document.addEventListener('click', function (e) {
 
         $breakdown[] = sprintf(__('State tax from brackets: %s', 'ustc2025'), number_format($state_tax, 2));
 
-        // Add Ohio tax addon
-        $oh_state_tax = $state_tax + $ohio_tax_addon;
-        $breakdown[] = sprintf(__('Ohio state tax = State tax (%s) + Ohio tax addon (%s) = %s', 'ustc2025'), number_format($state_tax, 2), number_format($ohio_tax_addon, 2), number_format($oh_state_tax, 2));
+        // Add Ohio tax addon (only when taxable income is above the 0% bracket)
+        if ($taxable > $b1) {
+            $oh_state_tax = $state_tax + $ohio_tax_addon;
+            $breakdown[] = sprintf(__('Ohio state tax = State tax (%s) + Ohio tax addon (%s) = %s', 'ustc2025'), number_format($state_tax, 2), number_format($ohio_tax_addon, 2), number_format($oh_state_tax, 2));
+        } else {
+            $oh_state_tax = $state_tax;
+            $breakdown[] = sprintf(__('Taxable income (%s) <= %s: no Ohio tax addon; Ohio state tax = %s', 'ustc2025'), number_format($taxable, 2), number_format($b1, 2), number_format($oh_state_tax, 2));
+        }
 
         $tax_diff = $oh_state_tax - $withholding;
         if ($tax_diff > 0) {
@@ -3341,11 +3339,11 @@ document.addEventListener('click', function (e) {
         $final_tax = $id_tax + $pbf_tax;
         $breakdown[] = sprintf(__('Idaho final tax = Idaho tax (%s) + Permanent building fund tax (%s) = %s', 'ustc2025'), number_format($id_tax, 2), number_format($pbf_tax, 2), number_format($final_tax, 2));
 
-        $tax_diff = $withholding - $final_tax;
-        if ($tax_diff > 0) {
-            $breakdown[] = sprintf(__('State Tax Return = State withholding (%s) - Idaho final tax (%s) = %s', 'ustc2025'), number_format($withholding, 2), number_format($final_tax, 2), number_format($tax_diff, 2));
+        $tax_diff = $final_tax - $withholding;
+        if ($tax_diff < 0) {
+            $breakdown[] = sprintf(__('State Tax Return = Idaho final tax (%s) - State withholding (%s) = %s', 'ustc2025'), number_format($final_tax, 2), number_format($withholding, 2), number_format($tax_diff, 2));
         } else {
-            $breakdown[] = sprintf(__('State Tax Owed = State withholding (%s) - Idaho final tax (%s) = %s', 'ustc2025'), number_format($withholding, 2), number_format($final_tax, 2), number_format($tax_diff, 2));
+            $breakdown[] = sprintf(__('State Tax Owed = Idaho final tax (%s) - State withholding (%s) = %s', 'ustc2025'), number_format($final_tax, 2), number_format($withholding, 2), number_format($tax_diff, 2));
         }
 
         return ['tax' => $final_tax, 'tax_diff' => $tax_diff, 'breakdown' => $breakdown];
