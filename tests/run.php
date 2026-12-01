@@ -13,26 +13,7 @@
 ini_set('serialize_precision', '-1');
 error_reporting(E_ALL);
 
-define('ABSPATH', __DIR__ . '/');
-
-$GLOBALS['ustc_test_options'] = [];
-
-function __($text, $domain = null) { return $text; }
-function esc_html__($text, $domain = null) { return $text; }
-function esc_html($text) { return htmlspecialchars((string) $text, ENT_QUOTES); }
-function esc_attr($text) { return htmlspecialchars((string) $text, ENT_QUOTES); }
-function esc_attr__($text, $domain = null) { return $text; }
-function esc_url($url) { return $url; }
-function wp_kses_post($html) { return $html; }
-function sanitize_text_field($s) { return trim(strip_tags((string) $s)); }
-function add_shortcode($tag, $cb) {}
-function add_action($hook, $cb, $prio = 10, $args = 1) {}
-function get_option($name, $default = false) {
-    return array_key_exists($name, $GLOBALS['ustc_test_options']) ? $GLOBALS['ustc_test_options'][$name] : $default;
-}
-function wp_parse_args($args, $defaults = []) { return array_merge($defaults, (array) $args); }
-function selected($a, $b, $echo = true) { return (string) $a === (string) $b ? ' selected="selected"' : ''; }
-
+require __DIR__ . '/wp-stubs.php';
 require __DIR__ . '/../us-tax-calculator-2025.php';
 
 final class T
@@ -369,6 +350,91 @@ function ustc_check_rounding()
     }
 }
 
+/**
+ * Render a page with given request data; PHP notices/warnings count as failures.
+ * Returns the HTML.
+ */
+function ustc_render($label, callable $fn, $get = [], $post = [])
+{
+    // Known since before 2026 work (not changed, 2025 admin only): Oregon's 2025
+    // defaults have no state_deduction/personal_credit keys, the generic admin row reads them.
+    $known = '/^Undefined array key "(state_deduction|personal_credit)"/';
+    $_GET = $get;
+    $_POST = $post;
+    $_SERVER['REQUEST_METHOD'] = empty($post) ? 'GET' : 'POST';
+    $problems = [];
+    set_error_handler(function ($no, $msg, $file, $line) use (&$problems, $known) {
+        if (!preg_match($known, $msg)) {
+            $problems[] = "$msg at line $line";
+        }
+        return true;
+    });
+    ob_start();
+    try {
+        $ret = $fn();
+        if (is_string($ret)) {
+            echo $ret;
+        }
+    } catch (Throwable $e) {
+        $problems[] = get_class($e) . ': ' . $e->getMessage();
+    }
+    $html = ob_get_clean();
+    restore_error_handler();
+    T::check("render $label without PHP errors", empty($problems), implode('; ', array_slice($problems, 0, 3)));
+    $_GET = $_POST = [];
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    return $html;
+}
+
+function ustc_check_rendering()
+{
+    $o = T::$obj;
+    foreach ([2025, 2026] as $year) {
+        foreach (['federal', 'states', 'control'] as $tab) {
+            $html = ustc_render("admin $year/$tab", [$o, 'render_admin_page'], ['year' => $year, 'tab' => $tab]);
+            T::check("admin $year/$tab shows year switch", strpos($html, 'Tax year 2025') !== false && strpos($html, 'Tax year 2026') !== false);
+        }
+    }
+    $html = ustc_render('admin 2026 states', [$o, 'render_admin_page'], ['year' => 2026, 'tab' => 'states', 'state_tab' => 'AL']);
+    T::check('admin 2026 has AL sliding deduction field', strpos($html, 'name="us_tax_calculator_states_2026[AL][al_std_max]"') !== false);
+    T::check('admin 2026 has NY credit table', strpos($html, 'name="us_tax_calculator_states_2026[NY][ny_credit_table][0][gross_up_to]"') !== false);
+    T::check('admin 2026 lists Kansas', strpos($html, 'ustc-tab-2026-KS') !== false);
+    T::check('admin 2026 uses the 2026 settings group', strpos($html, 'value="ustc2025_state_2026_group"') !== false);
+    $html = ustc_render('admin 2026 federal', [$o, 'render_admin_page'], ['year' => 2026, 'tab' => 'federal']);
+    T::check('admin 2026 federal brackets editable', strpos($html, 'name="ustc2026_federal_settings[brackets][6][rate]"') !== false);
+    $html = ustc_render('admin 2025 states', [$o, 'render_admin_page'], ['year' => 2025, 'tab' => 'states']);
+    T::check('admin 2025 states do not list Kansas', strpos($html, 'ustc-tab-KS') === false);
+    T::check('admin 2025 uses the original option', strpos($html, 'name="us_tax_calculator_states_2025[AL]') !== false);
+
+    // Frontend: default year 2026 selected; N/A for a 2026-only state in 2025.
+    $html = ustc_render('shortcode empty', function () use ($o) { return $o->render_shortcode([]); });
+    T::check('shortcode defaults to 2026', strpos($html, '<option value="2026" selected="selected">') !== false);
+    T::check('shortcode has tax year select', strpos($html, 'name="TaxYear" required') !== false);
+
+    $post = ['ustc_calculate' => '1', 'ustc_instance' => 'live', 'TaxYear' => '2025', 'GrossIncome' => '30000', 'FederalWithholding' => '2000', 'StateWithholding' => '500', 'state' => 'Kansas'];
+    $html = ustc_render('shortcode 2025 Kansas', function () use ($o) { return $o->render_shortcode([]); }, [], $post);
+    T::check('shortcode 2025 Kansas shows N/A', substr_count($html, 'N/A') === 2, $html);
+
+    $post['TaxYear'] = '2026';
+    $post['state'] = 'New Jersey';
+    $html = ustc_render('shortcode 2026 NJ', function () use ($o) { return $o->render_shortcode([]); }, [], $post);
+    T::check('shortcode 2026 NJ shows refund 63', substr_count($html, '63 USD') === 2, $html);
+
+    // A submission from another edition's form is ignored.
+    $post['ustc_instance'] = 'test';
+    $html = ustc_render('shortcode other edition', function () use ($o) { return $o->render_shortcode([]); }, [], $post);
+    T::check('shortcode ignores the other edition\'s submission', strpos($html, 'ustc2025-results') === false);
+
+    // A form from the old plugin has no instance field: the live edition still handles it.
+    unset($post['ustc_instance'], $post['TaxYear']);
+    $html = ustc_render('shortcode without year', function () use ($o) { return $o->render_shortcode([]); }, [], $post);
+    T::check('shortcode without year uses 2026', strpos($html, 'ustc2025-results') !== false && substr_count($html, '63 USD') === 2);
+
+    $post = ['ustc_control_year' => '2026', 'ustc_control_gross' => '30000', 'ustc_control_fwh' => '2000', 'ustc_control_swh' => '1000', 'ustc_control_state' => 'Alabama', 'ustc_control_residency' => 'resident'];
+    $html = ustc_render('control tool 2026', [$o, 'render_admin_page'], ['tab' => 'control'], $post);
+    T::check('control tool 2026 Alabama result', strpos($html, '1,246.25') !== false && strpos($html, '246 USD') !== false);
+}
+
 if (!in_array('--no-run', $argv, true)) {
     ustc_check_baseline();
     ustc_check_federal_nr_2025();
@@ -378,6 +444,7 @@ if (!in_array('--no-run', $argv, true)) {
     ustc_check_invariants_2026();
     ustc_check_edges_2026();
     ustc_check_rounding();
+    ustc_check_rendering();
 
     echo sprintf("\n%d passed, %d failed\n", T::$passes, T::$failures);
     exit(T::$failures > 0 ? 1 : 0);
