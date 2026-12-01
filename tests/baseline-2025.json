@@ -1,0 +1,4930 @@
+{
+    "AL|resident|5000": {
+        "state": "Alabama",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 10,
+        "state_diff": -140,
+        "state_na": false
+    },
+    "AL|resident|9000": {
+        "state": "Alabama",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 185,
+        "state_diff": -85,
+        "state_na": false
+    },
+    "AL|resident|12000": {
+        "state": "Alabama",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 335,
+        "state_diff": -25,
+        "state_na": false
+    },
+    "AL|resident|20000": {
+        "state": "Alabama",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 735,
+        "state_diff": 135,
+        "state_na": false
+    },
+    "AL|resident|30000": {
+        "state": "Alabama",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1235,
+        "state_diff": 335,
+        "state_na": false
+    },
+    "AL|resident|60000": {
+        "state": "Alabama",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2735,
+        "state_diff": 935,
+        "state_na": false
+    },
+    "AL|resident|120000": {
+        "state": "Alabama",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5735,
+        "state_diff": 2135,
+        "state_na": false
+    },
+    "AL|nonresident|5000": {
+        "state": "Alabama",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 10,
+        "state_diff": -140,
+        "state_na": false
+    },
+    "AL|nonresident|9000": {
+        "state": "Alabama",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 185,
+        "state_diff": -85,
+        "state_na": false
+    },
+    "AL|nonresident|12000": {
+        "state": "Alabama",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 335,
+        "state_diff": -25,
+        "state_na": false
+    },
+    "AL|nonresident|20000": {
+        "state": "Alabama",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 735,
+        "state_diff": 135,
+        "state_na": false
+    },
+    "AL|nonresident|30000": {
+        "state": "Alabama",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1235,
+        "state_diff": 335,
+        "state_na": false
+    },
+    "AL|nonresident|60000": {
+        "state": "Alabama",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2735,
+        "state_diff": 935,
+        "state_na": false
+    },
+    "AL|nonresident|120000": {
+        "state": "Alabama",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5735,
+        "state_diff": 2135,
+        "state_na": false
+    },
+    "AK|resident|5000": {
+        "state": "Alaska",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "AK|resident|9000": {
+        "state": "Alaska",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "AK|resident|12000": {
+        "state": "Alaska",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "AK|resident|20000": {
+        "state": "Alaska",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "AK|resident|30000": {
+        "state": "Alaska",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "AK|resident|60000": {
+        "state": "Alaska",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "AK|resident|120000": {
+        "state": "Alaska",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "AK|nonresident|5000": {
+        "state": "Alaska",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "AK|nonresident|9000": {
+        "state": "Alaska",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "AK|nonresident|12000": {
+        "state": "Alaska",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "AK|nonresident|20000": {
+        "state": "Alaska",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "AK|nonresident|30000": {
+        "state": "Alaska",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "AK|nonresident|60000": {
+        "state": "Alaska",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "AK|nonresident|120000": {
+        "state": "Alaska",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "AR|resident|5000": {
+        "state": "Arkansas",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 20.5,
+        "state_diff": -129.5,
+        "state_na": false
+    },
+    "AR|resident|9000": {
+        "state": "Arkansas",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 176.5,
+        "state_diff": -93.5,
+        "state_na": false
+    },
+    "AR|resident|12000": {
+        "state": "Arkansas",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 293.5,
+        "state_diff": -66.5,
+        "state_na": false
+    },
+    "AR|resident|20000": {
+        "state": "Arkansas",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 605.5,
+        "state_diff": 5.5,
+        "state_na": false
+    },
+    "AR|resident|30000": {
+        "state": "Arkansas",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 995.5,
+        "state_diff": 95.5,
+        "state_na": false
+    },
+    "AR|resident|60000": {
+        "state": "Arkansas",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2165.5,
+        "state_diff": 365.5,
+        "state_na": false
+    },
+    "AR|resident|120000": {
+        "state": "Arkansas",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4505.5,
+        "state_diff": 905.5,
+        "state_na": false
+    },
+    "AR|nonresident|5000": {
+        "state": "Arkansas",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 20.5,
+        "state_diff": -129.5,
+        "state_na": false
+    },
+    "AR|nonresident|9000": {
+        "state": "Arkansas",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 176.5,
+        "state_diff": -93.5,
+        "state_na": false
+    },
+    "AR|nonresident|12000": {
+        "state": "Arkansas",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 293.5,
+        "state_diff": -66.5,
+        "state_na": false
+    },
+    "AR|nonresident|20000": {
+        "state": "Arkansas",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 605.5,
+        "state_diff": 5.5,
+        "state_na": false
+    },
+    "AR|nonresident|30000": {
+        "state": "Arkansas",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 995.5,
+        "state_diff": 95.5,
+        "state_na": false
+    },
+    "AR|nonresident|60000": {
+        "state": "Arkansas",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2165.5,
+        "state_diff": 365.5,
+        "state_na": false
+    },
+    "AR|nonresident|120000": {
+        "state": "Arkansas",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 4505.5,
+        "state_diff": 905.5,
+        "state_na": false
+    },
+    "AZ|resident|5000": {
+        "state": "Arizona",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "AZ|resident|9000": {
+        "state": "Arizona",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "AZ|resident|12000": {
+        "state": "Arizona",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "AZ|resident|20000": {
+        "state": "Arizona",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 193.60000000000002,
+        "state_diff": -406.4,
+        "state_na": false
+    },
+    "AZ|resident|30000": {
+        "state": "Arizona",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 633.6,
+        "state_diff": -266.4,
+        "state_na": false
+    },
+    "AZ|resident|60000": {
+        "state": "Arizona",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1953.6000000000001,
+        "state_diff": 153.60000000000014,
+        "state_na": false
+    },
+    "AZ|resident|120000": {
+        "state": "Arizona",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4593.6,
+        "state_diff": 993.6000000000004,
+        "state_na": false
+    },
+    "AZ|nonresident|5000": {
+        "state": "Arizona",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "AZ|nonresident|9000": {
+        "state": "Arizona",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "AZ|nonresident|12000": {
+        "state": "Arizona",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "AZ|nonresident|20000": {
+        "state": "Arizona",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 193.60000000000002,
+        "state_diff": -406.4,
+        "state_na": false
+    },
+    "AZ|nonresident|30000": {
+        "state": "Arizona",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 633.6,
+        "state_diff": -266.4,
+        "state_na": false
+    },
+    "AZ|nonresident|60000": {
+        "state": "Arizona",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1953.6000000000001,
+        "state_diff": 153.60000000000014,
+        "state_na": false
+    },
+    "AZ|nonresident|120000": {
+        "state": "Arizona",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 4593.6,
+        "state_diff": 993.6000000000004,
+        "state_na": false
+    },
+    "CA|resident|5000": {
+        "state": "California",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "CA|resident|9000": {
+        "state": "California",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "CA|resident|12000": {
+        "state": "California",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "CA|resident|20000": {
+        "state": "California",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 25.319999999999993,
+        "state_diff": -574.6800000000001,
+        "state_na": false
+    },
+    "CA|resident|30000": {
+        "state": "California",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 225.32,
+        "state_diff": -674.6800000000001,
+        "state_na": false
+    },
+    "CA|resident|60000": {
+        "state": "California",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1682.1999999999998,
+        "state_diff": -117.80000000000018,
+        "state_na": false
+    },
+    "CA|resident|120000": {
+        "state": "California",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 7018.704,
+        "state_diff": 3418.7039999999997,
+        "state_na": false
+    },
+    "CA|nonresident|5000": {
+        "state": "California",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "CA|nonresident|9000": {
+        "state": "California",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "CA|nonresident|12000": {
+        "state": "California",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "CA|nonresident|20000": {
+        "state": "California",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 25.319999999999993,
+        "state_diff": -574.6800000000001,
+        "state_na": false
+    },
+    "CA|nonresident|30000": {
+        "state": "California",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 225.32,
+        "state_diff": -674.6800000000001,
+        "state_na": false
+    },
+    "CA|nonresident|60000": {
+        "state": "California",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1682.1999999999998,
+        "state_diff": -117.80000000000018,
+        "state_na": false
+    },
+    "CA|nonresident|120000": {
+        "state": "California",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 7018.704,
+        "state_diff": 3418.7039999999997,
+        "state_na": false
+    },
+    "CO|resident|5000": {
+        "state": "Colorado",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "CO|resident|9000": {
+        "state": "Colorado",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "CO|resident|12000": {
+        "state": "Colorado",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "CO|resident|20000": {
+        "state": "Colorado",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 193.60000000000002,
+        "state_diff": -406.4,
+        "state_na": false
+    },
+    "CO|resident|30000": {
+        "state": "Colorado",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 633.6,
+        "state_diff": -266.4,
+        "state_na": false
+    },
+    "CO|resident|60000": {
+        "state": "Colorado",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1953.6000000000001,
+        "state_diff": 153.60000000000014,
+        "state_na": false
+    },
+    "CO|resident|120000": {
+        "state": "Colorado",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4593.6,
+        "state_diff": 993.6000000000004,
+        "state_na": false
+    },
+    "CO|nonresident|5000": {
+        "state": "Colorado",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 212.50000000000003,
+        "state_diff": 62.50000000000003,
+        "state_na": false
+    },
+    "CO|nonresident|9000": {
+        "state": "Colorado",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 382.5,
+        "state_diff": 112.5,
+        "state_na": false
+    },
+    "CO|nonresident|12000": {
+        "state": "Colorado",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 510.00000000000006,
+        "state_diff": 150.00000000000006,
+        "state_na": false
+    },
+    "CO|nonresident|20000": {
+        "state": "Colorado",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 850.0000000000001,
+        "state_diff": 250.0000000000001,
+        "state_na": false
+    },
+    "CO|nonresident|30000": {
+        "state": "Colorado",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1275,
+        "state_diff": 375,
+        "state_na": false
+    },
+    "CO|nonresident|60000": {
+        "state": "Colorado",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2550,
+        "state_diff": 750,
+        "state_na": false
+    },
+    "CO|nonresident|120000": {
+        "state": "Colorado",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5100,
+        "state_diff": 1500,
+        "state_na": false
+    },
+    "CT|resident|5000": {
+        "state": "Connecticut",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "CT|resident|9000": {
+        "state": "Connecticut",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "CT|resident|12000": {
+        "state": "Connecticut",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "CT|resident|20000": {
+        "state": "Connecticut",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 100,
+        "state_diff": -500,
+        "state_na": false
+    },
+    "CT|resident|30000": {
+        "state": "Connecticut",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 425,
+        "state_diff": -475,
+        "state_na": false
+    },
+    "CT|resident|60000": {
+        "state": "Connecticut",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1775,
+        "state_diff": -25,
+        "state_na": false
+    },
+    "CT|resident|120000": {
+        "state": "Connecticut",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5050,
+        "state_diff": 1450,
+        "state_na": false
+    },
+    "CT|nonresident|5000": {
+        "state": "Connecticut",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "CT|nonresident|9000": {
+        "state": "Connecticut",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "CT|nonresident|12000": {
+        "state": "Connecticut",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "CT|nonresident|20000": {
+        "state": "Connecticut",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 100,
+        "state_diff": -500,
+        "state_na": false
+    },
+    "CT|nonresident|30000": {
+        "state": "Connecticut",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 425,
+        "state_diff": -475,
+        "state_na": false
+    },
+    "CT|nonresident|60000": {
+        "state": "Connecticut",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1775,
+        "state_diff": -25,
+        "state_na": false
+    },
+    "CT|nonresident|120000": {
+        "state": "Connecticut",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5050,
+        "state_diff": 1450,
+        "state_na": false
+    },
+    "DC|resident|5000": {
+        "state": "District of Columbia",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "DC|resident|9000": {
+        "state": "District of Columbia",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "DC|resident|12000": {
+        "state": "District of Columbia",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "DC|resident|20000": {
+        "state": "District of Columbia",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "DC|resident|30000": {
+        "state": "District of Columbia",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "DC|resident|60000": {
+        "state": "District of Columbia",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "DC|resident|120000": {
+        "state": "District of Columbia",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "DC|nonresident|5000": {
+        "state": "District of Columbia",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "DC|nonresident|9000": {
+        "state": "District of Columbia",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "DC|nonresident|12000": {
+        "state": "District of Columbia",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "DC|nonresident|20000": {
+        "state": "District of Columbia",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "DC|nonresident|30000": {
+        "state": "District of Columbia",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "DC|nonresident|60000": {
+        "state": "District of Columbia",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "DC|nonresident|120000": {
+        "state": "District of Columbia",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "DE|resident|5000": {
+        "state": "Delaware",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "DE|resident|9000": {
+        "state": "Delaware",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "DE|resident|12000": {
+        "state": "Delaware",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 102.25,
+        "state_diff": -257.75,
+        "state_na": false
+    },
+    "DE|resident|20000": {
+        "state": "Delaware",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 475,
+        "state_diff": -125,
+        "state_na": false
+    },
+    "DE|resident|30000": {
+        "state": "Delaware",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 988.125,
+        "state_diff": 88.125,
+        "state_na": false
+    },
+    "DE|resident|60000": {
+        "state": "Delaware",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2653.125,
+        "state_diff": 853.125,
+        "state_na": false
+    },
+    "DE|resident|120000": {
+        "state": "Delaware",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 6579,
+        "state_diff": 2979,
+        "state_na": false
+    },
+    "DE|nonresident|5000": {
+        "state": "Delaware",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "DE|nonresident|9000": {
+        "state": "Delaware",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "DE|nonresident|12000": {
+        "state": "Delaware",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 102.25,
+        "state_diff": -257.75,
+        "state_na": false
+    },
+    "DE|nonresident|20000": {
+        "state": "Delaware",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 475,
+        "state_diff": -125,
+        "state_na": false
+    },
+    "DE|nonresident|30000": {
+        "state": "Delaware",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 988.125,
+        "state_diff": 88.125,
+        "state_na": false
+    },
+    "DE|nonresident|60000": {
+        "state": "Delaware",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2653.125,
+        "state_diff": 853.125,
+        "state_na": false
+    },
+    "DE|nonresident|120000": {
+        "state": "Delaware",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6579,
+        "state_diff": 2979,
+        "state_na": false
+    },
+    "FL|resident|5000": {
+        "state": "Florida",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "FL|resident|9000": {
+        "state": "Florida",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "FL|resident|12000": {
+        "state": "Florida",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "FL|resident|20000": {
+        "state": "Florida",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "FL|resident|30000": {
+        "state": "Florida",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "FL|resident|60000": {
+        "state": "Florida",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "FL|resident|120000": {
+        "state": "Florida",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "FL|nonresident|5000": {
+        "state": "Florida",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "FL|nonresident|9000": {
+        "state": "Florida",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "FL|nonresident|12000": {
+        "state": "Florida",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "FL|nonresident|20000": {
+        "state": "Florida",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "FL|nonresident|30000": {
+        "state": "Florida",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "FL|nonresident|60000": {
+        "state": "Florida",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "FL|nonresident|120000": {
+        "state": "Florida",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "GE|resident|5000": {
+        "state": "Georgia",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "GE|resident|9000": {
+        "state": "Georgia",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "GE|resident|12000": {
+        "state": "Georgia",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "GE|resident|20000": {
+        "state": "Georgia",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 415.2,
+        "state_diff": -184.8,
+        "state_na": false
+    },
+    "GE|resident|30000": {
+        "state": "Georgia",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 934.2,
+        "state_diff": 34.200000000000045,
+        "state_na": false
+    },
+    "GE|resident|60000": {
+        "state": "Georgia",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2491.2000000000003,
+        "state_diff": 691.2000000000003,
+        "state_na": false
+    },
+    "GE|resident|120000": {
+        "state": "Georgia",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5605.2,
+        "state_diff": 2005.1999999999998,
+        "state_na": false
+    },
+    "GE|nonresident|5000": {
+        "state": "Georgia",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 251.715,
+        "state_diff": -198.285,
+        "state_na": false
+    },
+    "GE|nonresident|9000": {
+        "state": "Georgia",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 453.087,
+        "state_diff": -116.91300000000001,
+        "state_na": false
+    },
+    "GE|nonresident|12000": {
+        "state": "Georgia",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 604.116,
+        "state_diff": -55.884000000000015,
+        "state_na": false
+    },
+    "GE|nonresident|20000": {
+        "state": "Georgia",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 1006.86,
+        "state_diff": 106.86000000000001,
+        "state_na": false
+    },
+    "GE|nonresident|30000": {
+        "state": "Georgia",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1510.29,
+        "state_diff": 310.28999999999996,
+        "state_na": false
+    },
+    "GE|nonresident|60000": {
+        "state": "Georgia",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3020.58,
+        "state_diff": 920.5799999999999,
+        "state_na": false
+    },
+    "GE|nonresident|120000": {
+        "state": "Georgia",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6041.16,
+        "state_diff": 2141.16,
+        "state_na": false
+    },
+    "HI|resident|5000": {
+        "state": "Hawaii",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "HI|resident|9000": {
+        "state": "Hawaii",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 48.38399999999999,
+        "state_diff": -221.616,
+        "state_na": false
+    },
+    "HI|resident|12000": {
+        "state": "Hawaii",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 90.38399999999999,
+        "state_diff": -269.616,
+        "state_na": false
+    },
+    "HI|resident|20000": {
+        "state": "Hawaii",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 291.08,
+        "state_diff": -308.92,
+        "state_na": false
+    },
+    "HI|resident|30000": {
+        "state": "Hawaii",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 890.2080000000001,
+        "state_diff": -9.791999999999916,
+        "state_na": false
+    },
+    "HI|resident|60000": {
+        "state": "Hawaii",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 3029.856,
+        "state_diff": 1229.8560000000002,
+        "state_na": false
+    },
+    "HI|resident|120000": {
+        "state": "Hawaii",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 7589.856,
+        "state_diff": 3989.8559999999998,
+        "state_na": false
+    },
+    "HI|nonresident|5000": {
+        "state": "Hawaii",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 53.983999999999995,
+        "state_diff": -96.016,
+        "state_na": false
+    },
+    "HI|nonresident|9000": {
+        "state": "Hawaii",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 109.984,
+        "state_diff": -160.01600000000002,
+        "state_na": false
+    },
+    "HI|nonresident|12000": {
+        "state": "Hawaii",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 174.59199999999998,
+        "state_diff": -185.40800000000002,
+        "state_na": false
+    },
+    "HI|nonresident|20000": {
+        "state": "Hawaii",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 533.08,
+        "state_diff": -66.91999999999996,
+        "state_na": false
+    },
+    "HI|nonresident|30000": {
+        "state": "Hawaii",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1189.4080000000001,
+        "state_diff": 289.40800000000013,
+        "state_na": false
+    },
+    "HI|nonresident|60000": {
+        "state": "Hawaii",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3364.2560000000003,
+        "state_diff": 1564.2560000000003,
+        "state_na": false
+    },
+    "HI|nonresident|120000": {
+        "state": "Hawaii",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 7924.255999999999,
+        "state_diff": 4324.255999999999,
+        "state_na": false
+    },
+    "IA|resident|5000": {
+        "state": "Iowa",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 144.29999999999998,
+        "state_diff": -5.700000000000017,
+        "state_na": false
+    },
+    "IA|resident|9000": {
+        "state": "Iowa",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 291.74,
+        "state_diff": 21.74000000000001,
+        "state_na": false
+    },
+    "IA|resident|12000": {
+        "state": "Iowa",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 402.32,
+        "state_diff": 42.31999999999999,
+        "state_na": false
+    },
+    "IA|resident|20000": {
+        "state": "Iowa",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 697.1999999999999,
+        "state_diff": 97.19999999999993,
+        "state_na": false
+    },
+    "IA|resident|30000": {
+        "state": "Iowa",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1065.8,
+        "state_diff": 165.79999999999995,
+        "state_na": false
+    },
+    "IA|resident|60000": {
+        "state": "Iowa",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2171.6,
+        "state_diff": 371.5999999999999,
+        "state_na": false
+    },
+    "IA|resident|120000": {
+        "state": "Iowa",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4383.2,
+        "state_diff": 783.1999999999998,
+        "state_na": false
+    },
+    "IA|nonresident|5000": {
+        "state": "Iowa",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": -40,
+        "state_diff": -190,
+        "state_na": false
+    },
+    "IA|nonresident|9000": {
+        "state": "Iowa",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": -40,
+        "state_diff": -310,
+        "state_na": false
+    },
+    "IA|nonresident|12000": {
+        "state": "Iowa",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": -40,
+        "state_diff": -400,
+        "state_na": false
+    },
+    "IA|nonresident|20000": {
+        "state": "Iowa",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 121.5,
+        "state_diff": -478.5,
+        "state_na": false
+    },
+    "IA|nonresident|30000": {
+        "state": "Iowa",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 501.5,
+        "state_diff": -398.5,
+        "state_na": false
+    },
+    "IA|nonresident|60000": {
+        "state": "Iowa",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1641.5,
+        "state_diff": -158.5,
+        "state_na": false
+    },
+    "IA|nonresident|120000": {
+        "state": "Iowa",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 3921.5,
+        "state_diff": 321.5,
+        "state_na": false
+    },
+    "ID|resident|5000": {
+        "state": "Idaho",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 10,
+        "state_diff": 140,
+        "state_na": false
+    },
+    "ID|resident|9000": {
+        "state": "Idaho",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 10,
+        "state_diff": 260,
+        "state_na": false
+    },
+    "ID|resident|12000": {
+        "state": "Idaho",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 10,
+        "state_diff": 350,
+        "state_na": false
+    },
+    "ID|resident|20000": {
+        "state": "Idaho",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 20.017,
+        "state_diff": 579.983,
+        "state_na": false
+    },
+    "ID|resident|30000": {
+        "state": "Idaho",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 550.0169999999999,
+        "state_diff": 349.98300000000006,
+        "state_na": false
+    },
+    "ID|resident|60000": {
+        "state": "Idaho",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2140.017,
+        "state_diff": -340.0169999999998,
+        "state_na": false
+    },
+    "ID|resident|120000": {
+        "state": "Idaho",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5320.017,
+        "state_diff": -1720.0169999999998,
+        "state_na": false
+    },
+    "ID|nonresident|5000": {
+        "state": "Idaho",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 20.017,
+        "state_diff": 129.983,
+        "state_na": false
+    },
+    "ID|nonresident|9000": {
+        "state": "Idaho",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 232.017,
+        "state_diff": 37.983000000000004,
+        "state_na": false
+    },
+    "ID|nonresident|12000": {
+        "state": "Idaho",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 391.017,
+        "state_diff": -31.016999999999996,
+        "state_na": false
+    },
+    "ID|nonresident|20000": {
+        "state": "Idaho",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 815.0169999999999,
+        "state_diff": -215.01699999999994,
+        "state_na": false
+    },
+    "ID|nonresident|30000": {
+        "state": "Idaho",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1345.017,
+        "state_diff": -445.01700000000005,
+        "state_na": false
+    },
+    "ID|nonresident|60000": {
+        "state": "Idaho",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2935.017,
+        "state_diff": -1135.0169999999998,
+        "state_na": false
+    },
+    "ID|nonresident|120000": {
+        "state": "Idaho",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6115.017,
+        "state_diff": -2515.017,
+        "state_na": false
+    },
+    "IL|resident|5000": {
+        "state": "Illinois",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 106.42500000000001,
+        "state_diff": -43.57499999999999,
+        "state_na": false
+    },
+    "IL|resident|9000": {
+        "state": "Illinois",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 304.425,
+        "state_diff": 34.42500000000001,
+        "state_na": false
+    },
+    "IL|resident|12000": {
+        "state": "Illinois",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 452.925,
+        "state_diff": 92.92500000000001,
+        "state_na": false
+    },
+    "IL|resident|20000": {
+        "state": "Illinois",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 848.9250000000001,
+        "state_diff": 248.92500000000007,
+        "state_na": false
+    },
+    "IL|resident|30000": {
+        "state": "Illinois",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1343.925,
+        "state_diff": 443.92499999999995,
+        "state_na": false
+    },
+    "IL|resident|60000": {
+        "state": "Illinois",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2828.925,
+        "state_diff": 1028.9250000000002,
+        "state_na": false
+    },
+    "IL|resident|120000": {
+        "state": "Illinois",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5798.925,
+        "state_diff": 2198.925,
+        "state_na": false
+    },
+    "IL|nonresident|5000": {
+        "state": "Illinois",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 106.42500000000001,
+        "state_diff": -43.57499999999999,
+        "state_na": false
+    },
+    "IL|nonresident|9000": {
+        "state": "Illinois",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 304.425,
+        "state_diff": 34.42500000000001,
+        "state_na": false
+    },
+    "IL|nonresident|12000": {
+        "state": "Illinois",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 452.925,
+        "state_diff": 92.92500000000001,
+        "state_na": false
+    },
+    "IL|nonresident|20000": {
+        "state": "Illinois",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 848.9250000000001,
+        "state_diff": 248.92500000000007,
+        "state_na": false
+    },
+    "IL|nonresident|30000": {
+        "state": "Illinois",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1343.925,
+        "state_diff": 443.92499999999995,
+        "state_na": false
+    },
+    "IL|nonresident|60000": {
+        "state": "Illinois",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2828.925,
+        "state_diff": 1028.9250000000002,
+        "state_na": false
+    },
+    "IL|nonresident|120000": {
+        "state": "Illinois",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5798.925,
+        "state_diff": 2198.925,
+        "state_na": false
+    },
+    "KY|resident|5000": {
+        "state": "Kentucky",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "KY|resident|9000": {
+        "state": "Kentucky",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "KY|resident|12000": {
+        "state": "Kentucky",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "KY|resident|20000": {
+        "state": "Kentucky",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 133.84000000000003,
+        "state_diff": -466.15999999999997,
+        "state_na": false
+    },
+    "KY|resident|30000": {
+        "state": "Kentucky",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1069.2,
+        "state_diff": 169.20000000000005,
+        "state_na": false
+    },
+    "KY|resident|60000": {
+        "state": "Kentucky",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2269.2000000000003,
+        "state_diff": 469.2000000000003,
+        "state_na": false
+    },
+    "KY|resident|120000": {
+        "state": "Kentucky",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4669.2,
+        "state_diff": 1069.1999999999998,
+        "state_na": false
+    },
+    "KY|nonresident|5000": {
+        "state": "Kentucky",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "KY|nonresident|9000": {
+        "state": "Kentucky",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "KY|nonresident|12000": {
+        "state": "Kentucky",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "KY|nonresident|20000": {
+        "state": "Kentucky",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 133.84000000000003,
+        "state_diff": -466.15999999999997,
+        "state_na": false
+    },
+    "KY|nonresident|30000": {
+        "state": "Kentucky",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1069.2,
+        "state_diff": 169.20000000000005,
+        "state_na": false
+    },
+    "KY|nonresident|60000": {
+        "state": "Kentucky",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2269.2000000000003,
+        "state_diff": 469.2000000000003,
+        "state_na": false
+    },
+    "KY|nonresident|120000": {
+        "state": "Kentucky",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 4669.2,
+        "state_diff": 1069.1999999999998,
+        "state_na": false
+    },
+    "LA|resident|5000": {
+        "state": "Louisiana",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "LA|resident|9000": {
+        "state": "Louisiana",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "LA|resident|12000": {
+        "state": "Louisiana",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "LA|resident|20000": {
+        "state": "Louisiana",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 225,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|resident|30000": {
+        "state": "Louisiana",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 525,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|resident|60000": {
+        "state": "Louisiana",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1425,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|resident|120000": {
+        "state": "Louisiana",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 3225,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|nonresident|5000": {
+        "state": "Louisiana",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "LA|nonresident|9000": {
+        "state": "Louisiana",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "LA|nonresident|12000": {
+        "state": "Louisiana",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "LA|nonresident|20000": {
+        "state": "Louisiana",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 225,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|nonresident|30000": {
+        "state": "Louisiana",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 525,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|nonresident|60000": {
+        "state": "Louisiana",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1425,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "LA|nonresident|120000": {
+        "state": "Louisiana",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 3225,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "ME|resident|5000": {
+        "state": "Maine",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "ME|resident|9000": {
+        "state": "Maine",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "ME|resident|12000": {
+        "state": "Maine",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "ME|resident|20000": {
+        "state": "Maine",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "ME|resident|30000": {
+        "state": "Maine",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 571.3,
+        "state_diff": -328.70000000000005,
+        "state_na": false
+    },
+    "ME|resident|60000": {
+        "state": "Maine",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2435.275,
+        "state_diff": 635.2750000000001,
+        "state_na": false
+    },
+    "ME|resident|120000": {
+        "state": "Maine",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 6630.875,
+        "state_diff": 3030.875,
+        "state_na": false
+    },
+    "ME|nonresident|5000": {
+        "state": "Maine",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "ME|nonresident|9000": {
+        "state": "Maine",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 223.29999999999998,
+        "state_diff": -46.70000000000002,
+        "state_na": false
+    },
+    "ME|nonresident|12000": {
+        "state": "Maine",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 397.29999999999995,
+        "state_diff": 37.299999999999955,
+        "state_na": false
+    },
+    "ME|nonresident|20000": {
+        "state": "Maine",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 861.3,
+        "state_diff": 261.29999999999995,
+        "state_na": false
+    },
+    "ME|nonresident|30000": {
+        "state": "Maine",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1441.3,
+        "state_diff": 541.3,
+        "state_na": false
+    },
+    "ME|nonresident|60000": {
+        "state": "Maine",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3447.775,
+        "state_diff": 1647.775,
+        "state_na": false
+    },
+    "ME|nonresident|120000": {
+        "state": "Maine",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 7703.375,
+        "state_diff": 4103.375,
+        "state_na": false
+    },
+    "MD|resident|5000": {
+        "state": "Maryland",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MD|resident|9000": {
+        "state": "Maryland",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "MD|resident|12000": {
+        "state": "Maryland",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "MD|resident|20000": {
+        "state": "Maryland",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 889,
+        "state_diff": 289,
+        "state_na": false
+    },
+    "MD|resident|30000": {
+        "state": "Maryland",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1589,
+        "state_diff": 689,
+        "state_na": false
+    },
+    "MD|resident|60000": {
+        "state": "Maryland",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 3689,
+        "state_diff": 1889,
+        "state_na": false
+    },
+    "MD|resident|120000": {
+        "state": "Maryland",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 7922.875,
+        "state_diff": 4322.875,
+        "state_na": false
+    },
+    "MD|nonresident|5000": {
+        "state": "Maryland",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MD|nonresident|9000": {
+        "state": "Maryland",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "MD|nonresident|12000": {
+        "state": "Maryland",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "MD|nonresident|20000": {
+        "state": "Maryland",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 889,
+        "state_diff": 289,
+        "state_na": false
+    },
+    "MD|nonresident|30000": {
+        "state": "Maryland",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1589,
+        "state_diff": 689,
+        "state_na": false
+    },
+    "MD|nonresident|60000": {
+        "state": "Maryland",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3689,
+        "state_diff": 1889,
+        "state_na": false
+    },
+    "MD|nonresident|120000": {
+        "state": "Maryland",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 7922.875,
+        "state_diff": 4322.875,
+        "state_na": false
+    },
+    "MA|resident|5000": {
+        "state": "Massachusetts",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 200,
+        "state_diff": 50,
+        "state_na": false
+    },
+    "MA|resident|9000": {
+        "state": "Massachusetts",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 400,
+        "state_diff": 130,
+        "state_na": false
+    },
+    "MA|resident|12000": {
+        "state": "Massachusetts",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 550,
+        "state_diff": 190,
+        "state_na": false
+    },
+    "MA|resident|20000": {
+        "state": "Massachusetts",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 950,
+        "state_diff": 350,
+        "state_na": false
+    },
+    "MA|resident|30000": {
+        "state": "Massachusetts",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1450,
+        "state_diff": 550,
+        "state_na": false
+    },
+    "MA|resident|60000": {
+        "state": "Massachusetts",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2950,
+        "state_diff": 1150,
+        "state_na": false
+    },
+    "MA|resident|120000": {
+        "state": "Massachusetts",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5950,
+        "state_diff": 2350,
+        "state_na": false
+    },
+    "MA|nonresident|5000": {
+        "state": "Massachusetts",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 200,
+        "state_diff": 50,
+        "state_na": false
+    },
+    "MA|nonresident|9000": {
+        "state": "Massachusetts",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 400,
+        "state_diff": 130,
+        "state_na": false
+    },
+    "MA|nonresident|12000": {
+        "state": "Massachusetts",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 550,
+        "state_diff": 190,
+        "state_na": false
+    },
+    "MA|nonresident|20000": {
+        "state": "Massachusetts",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 950,
+        "state_diff": 350,
+        "state_na": false
+    },
+    "MA|nonresident|30000": {
+        "state": "Massachusetts",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1450,
+        "state_diff": 550,
+        "state_na": false
+    },
+    "MA|nonresident|60000": {
+        "state": "Massachusetts",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2950,
+        "state_diff": 1150,
+        "state_na": false
+    },
+    "MA|nonresident|120000": {
+        "state": "Massachusetts",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5950,
+        "state_diff": 2350,
+        "state_na": false
+    },
+    "MI|resident|5000": {
+        "state": "Michigan",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MI|resident|9000": {
+        "state": "Michigan",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 136,
+        "state_diff": -134,
+        "state_na": false
+    },
+    "MI|resident|12000": {
+        "state": "Michigan",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 263.5,
+        "state_diff": -96.5,
+        "state_na": false
+    },
+    "MI|resident|20000": {
+        "state": "Michigan",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 603.5,
+        "state_diff": 3.5,
+        "state_na": false
+    },
+    "MI|resident|30000": {
+        "state": "Michigan",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1028.5,
+        "state_diff": 128.5,
+        "state_na": false
+    },
+    "MI|resident|60000": {
+        "state": "Michigan",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2303.5,
+        "state_diff": 503.5,
+        "state_na": false
+    },
+    "MI|resident|120000": {
+        "state": "Michigan",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4853.5,
+        "state_diff": 1253.5,
+        "state_na": false
+    },
+    "MI|nonresident|5000": {
+        "state": "Michigan",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MI|nonresident|9000": {
+        "state": "Michigan",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 136,
+        "state_diff": -134,
+        "state_na": false
+    },
+    "MI|nonresident|12000": {
+        "state": "Michigan",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 263.5,
+        "state_diff": -96.5,
+        "state_na": false
+    },
+    "MI|nonresident|20000": {
+        "state": "Michigan",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 603.5,
+        "state_diff": 3.5,
+        "state_na": false
+    },
+    "MI|nonresident|30000": {
+        "state": "Michigan",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1028.5,
+        "state_diff": 128.5,
+        "state_na": false
+    },
+    "MI|nonresident|60000": {
+        "state": "Michigan",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2303.5,
+        "state_diff": 503.5,
+        "state_na": false
+    },
+    "MI|nonresident|120000": {
+        "state": "Michigan",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 4853.5,
+        "state_diff": 1253.5,
+        "state_na": false
+    },
+    "MN|resident|5000": {
+        "state": "Minnesota",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MN|resident|9000": {
+        "state": "Minnesota",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "MN|resident|12000": {
+        "state": "Minnesota",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "MN|resident|20000": {
+        "state": "Minnesota",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 270.175,
+        "state_diff": -329.825,
+        "state_na": false
+    },
+    "MN|resident|30000": {
+        "state": "Minnesota",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 805.175,
+        "state_diff": -94.82500000000005,
+        "state_na": false
+    },
+    "MN|resident|60000": {
+        "state": "Minnesota",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2591.135,
+        "state_diff": 791.1350000000002,
+        "state_na": false
+    },
+    "MN|resident|120000": {
+        "state": "Minnesota",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 6671.135,
+        "state_diff": 3071.135,
+        "state_na": false
+    },
+    "MN|nonresident|5000": {
+        "state": "Minnesota",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MN|nonresident|9000": {
+        "state": "Minnesota",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "MN|nonresident|12000": {
+        "state": "Minnesota",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "MN|nonresident|20000": {
+        "state": "Minnesota",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 270.175,
+        "state_diff": -329.825,
+        "state_na": false
+    },
+    "MN|nonresident|30000": {
+        "state": "Minnesota",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 805.175,
+        "state_diff": -94.82500000000005,
+        "state_na": false
+    },
+    "MN|nonresident|60000": {
+        "state": "Minnesota",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2591.135,
+        "state_diff": 791.1350000000002,
+        "state_na": false
+    },
+    "MN|nonresident|120000": {
+        "state": "Minnesota",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6671.135,
+        "state_diff": 3071.135,
+        "state_na": false
+    },
+    "MO|resident|5000": {
+        "state": "Missouri",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MO|resident|9000": {
+        "state": "Missouri",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "MO|resident|12000": {
+        "state": "Missouri",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "MO|resident|20000": {
+        "state": "Missouri",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 67.77,
+        "state_diff": -532.23,
+        "state_na": false
+    },
+    "MO|resident|30000": {
+        "state": "Missouri",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 489.433,
+        "state_diff": -410.567,
+        "state_na": false
+    },
+    "MO|resident|60000": {
+        "state": "Missouri",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1899.433,
+        "state_diff": 99.43299999999999,
+        "state_na": false
+    },
+    "MO|resident|120000": {
+        "state": "Missouri",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4719.433,
+        "state_diff": 1119.433,
+        "state_na": false
+    },
+    "MO|nonresident|5000": {
+        "state": "Missouri",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 85.1775,
+        "state_diff": -64.8225,
+        "state_na": false
+    },
+    "MO|nonresident|9000": {
+        "state": "Missouri",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 233.65025000000003,
+        "state_diff": -36.34974999999997,
+        "state_na": false
+    },
+    "MO|nonresident|12000": {
+        "state": "Missouri",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 364.53520000000003,
+        "state_diff": 4.535200000000032,
+        "state_na": false
+    },
+    "MO|nonresident|20000": {
+        "state": "Missouri",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 725.3107249999999,
+        "state_diff": 125.31072499999993,
+        "state_na": false
+    },
+    "MO|nonresident|30000": {
+        "state": "Missouri",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1176.162925,
+        "state_diff": 276.1629250000001,
+        "state_na": false
+    },
+    "MO|nonresident|60000": {
+        "state": "Missouri",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2512.7218999999996,
+        "state_diff": 712.7218999999996,
+        "state_na": false
+    },
+    "MO|nonresident|120000": {
+        "state": "Missouri",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5117.80265,
+        "state_diff": 1517.8026499999996,
+        "state_na": false
+    },
+    "MT|resident|5000": {
+        "state": "Montana",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "MT|resident|9000": {
+        "state": "Montana",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "MT|resident|12000": {
+        "state": "Montana",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "MT|resident|20000": {
+        "state": "Montana",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 199.75,
+        "state_diff": -400.25,
+        "state_na": false
+    },
+    "MT|resident|30000": {
+        "state": "Montana",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 669.75,
+        "state_diff": -230.25,
+        "state_na": false
+    },
+    "MT|resident|60000": {
+        "state": "Montana",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2357.55,
+        "state_diff": 557.5500000000002,
+        "state_na": false
+    },
+    "MT|resident|120000": {
+        "state": "Montana",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5897.549999999999,
+        "state_diff": 2297.5499999999993,
+        "state_na": false
+    },
+    "MT|nonresident|5000": {
+        "state": "Montana",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 242.05,
+        "state_diff": 92.05000000000001,
+        "state_na": false
+    },
+    "MT|nonresident|9000": {
+        "state": "Montana",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 435.69,
+        "state_diff": 165.69,
+        "state_na": false
+    },
+    "MT|nonresident|12000": {
+        "state": "Montana",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 580.92,
+        "state_diff": 220.91999999999996,
+        "state_na": false
+    },
+    "MT|nonresident|20000": {
+        "state": "Montana",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 968.2,
+        "state_diff": 368.20000000000005,
+        "state_na": false
+    },
+    "MT|nonresident|30000": {
+        "state": "Montana",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1569.9,
+        "state_diff": 669.9000000000001,
+        "state_na": false
+    },
+    "MT|nonresident|60000": {
+        "state": "Montana",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3393,
+        "state_diff": 1593,
+        "state_na": false
+    },
+    "MT|nonresident|120000": {
+        "state": "Montana",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 7039.2,
+        "state_diff": 3439.2,
+        "state_na": false
+    },
+    "NC|resident|5000": {
+        "state": "North Carolina",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NC|resident|9000": {
+        "state": "North Carolina",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NC|resident|12000": {
+        "state": "North Carolina",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "NC|resident|20000": {
+        "state": "North Carolina",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 308.125,
+        "state_diff": -291.875,
+        "state_na": false
+    },
+    "NC|resident|30000": {
+        "state": "North Carolina",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 733.125,
+        "state_diff": -166.875,
+        "state_na": false
+    },
+    "NC|resident|60000": {
+        "state": "North Carolina",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2008.1250000000002,
+        "state_diff": 208.12500000000023,
+        "state_na": false
+    },
+    "NC|resident|120000": {
+        "state": "North Carolina",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4558.125,
+        "state_diff": 958.125,
+        "state_na": false
+    },
+    "NC|nonresident|5000": {
+        "state": "North Carolina",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NC|nonresident|9000": {
+        "state": "North Carolina",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NC|nonresident|12000": {
+        "state": "North Carolina",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "NC|nonresident|20000": {
+        "state": "North Carolina",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 308.125,
+        "state_diff": -291.875,
+        "state_na": false
+    },
+    "NC|nonresident|30000": {
+        "state": "North Carolina",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 733.125,
+        "state_diff": -166.875,
+        "state_na": false
+    },
+    "NC|nonresident|60000": {
+        "state": "North Carolina",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2008.1250000000002,
+        "state_diff": 208.12500000000023,
+        "state_na": false
+    },
+    "NC|nonresident|120000": {
+        "state": "North Carolina",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 4558.125,
+        "state_diff": 958.125,
+        "state_na": false
+    },
+    "ND|resident|5000": {
+        "state": "North Dakota",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "ND|resident|9000": {
+        "state": "North Dakota",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "ND|resident|12000": {
+        "state": "North Dakota",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "ND|resident|20000": {
+        "state": "North Dakota",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "ND|resident|30000": {
+        "state": "North Dakota",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "ND|resident|60000": {
+        "state": "North Dakota",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "ND|resident|120000": {
+        "state": "North Dakota",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 941.3625,
+        "state_diff": -2658.6375,
+        "state_na": false
+    },
+    "ND|nonresident|5000": {
+        "state": "North Dakota",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "ND|nonresident|9000": {
+        "state": "North Dakota",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "ND|nonresident|12000": {
+        "state": "North Dakota",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "ND|nonresident|20000": {
+        "state": "North Dakota",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "ND|nonresident|30000": {
+        "state": "North Dakota",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "ND|nonresident|60000": {
+        "state": "North Dakota",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 43.3875,
+        "state_diff": -1756.6125,
+        "state_na": false
+    },
+    "ND|nonresident|120000": {
+        "state": "North Dakota",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 1178.2875,
+        "state_diff": -2421.7125,
+        "state_na": false
+    },
+    "NH|resident|5000": {
+        "state": "New Hampshire",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NH|resident|9000": {
+        "state": "New Hampshire",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NH|resident|12000": {
+        "state": "New Hampshire",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "NH|resident|20000": {
+        "state": "New Hampshire",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "NH|resident|30000": {
+        "state": "New Hampshire",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "NH|resident|60000": {
+        "state": "New Hampshire",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "NH|resident|120000": {
+        "state": "New Hampshire",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "NH|nonresident|5000": {
+        "state": "New Hampshire",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NH|nonresident|9000": {
+        "state": "New Hampshire",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NH|nonresident|12000": {
+        "state": "New Hampshire",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "NH|nonresident|20000": {
+        "state": "New Hampshire",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "NH|nonresident|30000": {
+        "state": "New Hampshire",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "NH|nonresident|60000": {
+        "state": "New Hampshire",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "NH|nonresident|120000": {
+        "state": "New Hampshire",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "NV|resident|5000": {
+        "state": "Nevada",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NV|resident|9000": {
+        "state": "Nevada",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NV|resident|12000": {
+        "state": "Nevada",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "NV|resident|20000": {
+        "state": "Nevada",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "NV|resident|30000": {
+        "state": "Nevada",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "NV|resident|60000": {
+        "state": "Nevada",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "NV|resident|120000": {
+        "state": "Nevada",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "NV|nonresident|5000": {
+        "state": "Nevada",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NV|nonresident|9000": {
+        "state": "Nevada",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NV|nonresident|12000": {
+        "state": "Nevada",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "NV|nonresident|20000": {
+        "state": "Nevada",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "NV|nonresident|30000": {
+        "state": "Nevada",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "NV|nonresident|60000": {
+        "state": "Nevada",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "NV|nonresident|120000": {
+        "state": "Nevada",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "NJ|resident|5000": {
+        "state": "New Jersey",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NJ|resident|9000": {
+        "state": "New Jersey",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NJ|resident|12000": {
+        "state": "New Jersey",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 13.999999999999998,
+        "state_diff": -346,
+        "state_na": false
+    },
+    "NJ|resident|20000": {
+        "state": "New Jersey",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 125.99999999999999,
+        "state_diff": -474,
+        "state_na": false
+    },
+    "NJ|resident|30000": {
+        "state": "New Jersey",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 437.5,
+        "state_diff": -462.5,
+        "state_na": false
+    },
+    "NJ|resident|60000": {
+        "state": "New Jersey",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1767.25,
+        "state_diff": -32.75,
+        "state_na": false
+    },
+    "NJ|resident|120000": {
+        "state": "New Jersey",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5454.05,
+        "state_diff": 1854.0500000000002,
+        "state_na": false
+    },
+    "NJ|nonresident|5000": {
+        "state": "New Jersey",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NJ|nonresident|9000": {
+        "state": "New Jersey",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NJ|nonresident|12000": {
+        "state": "New Jersey",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 13.999999999999998,
+        "state_diff": -346,
+        "state_na": false
+    },
+    "NJ|nonresident|20000": {
+        "state": "New Jersey",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 125.99999999999999,
+        "state_diff": -474,
+        "state_na": false
+    },
+    "NJ|nonresident|30000": {
+        "state": "New Jersey",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 437.5,
+        "state_diff": -462.5,
+        "state_na": false
+    },
+    "NJ|nonresident|60000": {
+        "state": "New Jersey",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1767.25,
+        "state_diff": -32.75,
+        "state_na": false
+    },
+    "NJ|nonresident|120000": {
+        "state": "New Jersey",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5454.05,
+        "state_diff": 1854.0500000000002,
+        "state_na": false
+    },
+    "NY|resident|5000": {
+        "state": "New York",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NY|resident|9000": {
+        "state": "New York",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NY|resident|12000": {
+        "state": "New York",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 70,
+        "state_diff": -290,
+        "state_na": false
+    },
+    "NY|resident|20000": {
+        "state": "New York",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 402.5,
+        "state_diff": -197.5,
+        "state_na": false
+    },
+    "NY|resident|30000": {
+        "state": "New York",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 990.5,
+        "state_diff": 90.5,
+        "state_na": false
+    },
+    "NY|resident|60000": {
+        "state": "New York",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2640.5,
+        "state_diff": 840.5,
+        "state_na": false
+    },
+    "NY|resident|120000": {
+        "state": "New York",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 6092,
+        "state_diff": 2492,
+        "state_na": false
+    },
+    "NY|nonresident|5000": {
+        "state": "New York",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "NY|nonresident|9000": {
+        "state": "New York",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "NY|nonresident|12000": {
+        "state": "New York",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 70,
+        "state_diff": -290,
+        "state_na": false
+    },
+    "NY|nonresident|20000": {
+        "state": "New York",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 402.5,
+        "state_diff": -197.5,
+        "state_na": false
+    },
+    "NY|nonresident|30000": {
+        "state": "New York",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 990.5,
+        "state_diff": 90.5,
+        "state_na": false
+    },
+    "NY|nonresident|60000": {
+        "state": "New York",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2640.5,
+        "state_diff": 840.5,
+        "state_na": false
+    },
+    "NY|nonresident|120000": {
+        "state": "New York",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6092,
+        "state_diff": 2492,
+        "state_na": false
+    },
+    "OH|resident|5000": {
+        "state": "Ohio",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 342,
+        "state_diff": 192,
+        "state_na": false
+    },
+    "OH|resident|9000": {
+        "state": "Ohio",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 342,
+        "state_diff": 72,
+        "state_na": false
+    },
+    "OH|resident|12000": {
+        "state": "Ohio",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 342,
+        "state_diff": -18,
+        "state_na": false
+    },
+    "OH|resident|20000": {
+        "state": "Ohio",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 342,
+        "state_diff": -258,
+        "state_na": false
+    },
+    "OH|resident|30000": {
+        "state": "Ohio",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 384.625,
+        "state_diff": -515.375,
+        "state_na": false
+    },
+    "OH|resident|60000": {
+        "state": "Ohio",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1209.625,
+        "state_diff": -590.375,
+        "state_na": false
+    },
+    "OH|resident|120000": {
+        "state": "Ohio",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 2991.625,
+        "state_diff": -608.375,
+        "state_na": false
+    },
+    "OH|nonresident|5000": {
+        "state": "Ohio",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 342,
+        "state_diff": 192,
+        "state_na": false
+    },
+    "OH|nonresident|9000": {
+        "state": "Ohio",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 342,
+        "state_diff": 72,
+        "state_na": false
+    },
+    "OH|nonresident|12000": {
+        "state": "Ohio",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 342,
+        "state_diff": -18,
+        "state_na": false
+    },
+    "OH|nonresident|20000": {
+        "state": "Ohio",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 342,
+        "state_diff": -258,
+        "state_na": false
+    },
+    "OH|nonresident|30000": {
+        "state": "Ohio",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 384.625,
+        "state_diff": -515.375,
+        "state_na": false
+    },
+    "OH|nonresident|60000": {
+        "state": "Ohio",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1209.625,
+        "state_diff": -590.375,
+        "state_na": false
+    },
+    "OH|nonresident|120000": {
+        "state": "Ohio",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 2991.625,
+        "state_diff": -608.375,
+        "state_na": false
+    },
+    "OR|resident|5000": {
+        "state": "Oregon",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 92.0125,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "OR|resident|9000": {
+        "state": "Oregon",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 306.1375,
+        "state_diff": -219.8625,
+        "state_na": false
+    },
+    "OR|resident|12000": {
+        "state": "Oregon",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 508.63750000000005,
+        "state_diff": -107.36249999999995,
+        "state_na": false
+    },
+    "OR|resident|20000": {
+        "state": "Oregon",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 1133.75,
+        "state_diff": 277.75,
+        "state_na": false
+    },
+    "OR|resident|30000": {
+        "state": "Oregon",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1917.1812499999999,
+        "state_diff": 761.1812499999999,
+        "state_na": false
+    },
+    "OR|resident|60000": {
+        "state": "Oregon",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 4227.18125,
+        "state_diff": 2171.1812499999996,
+        "state_na": false
+    },
+    "OR|resident|120000": {
+        "state": "Oregon",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 8357.575,
+        "state_diff": 4501.575000000001,
+        "state_na": false
+    },
+    "OR|nonresident|5000": {
+        "state": "Oregon",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 194.7625,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "OR|nonresident|9000": {
+        "state": "Oregon",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 438.5725,
+        "state_diff": -87.42750000000001,
+        "state_na": false
+    },
+    "OR|nonresident|12000": {
+        "state": "Oregon",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 621.4300000000001,
+        "state_diff": 5.430000000000064,
+        "state_na": false
+    },
+    "OR|nonresident|20000": {
+        "state": "Oregon",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 1236.1687499999998,
+        "state_diff": 380.1687499999998,
+        "state_na": false
+    },
+    "OR|nonresident|30000": {
+        "state": "Oregon",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 2009.31875,
+        "state_diff": 853.3187499999999,
+        "state_na": false
+    },
+    "OR|nonresident|60000": {
+        "state": "Oregon",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 4243.674999999999,
+        "state_diff": 2187.6749999999993,
+        "state_na": false
+    },
+    "OR|nonresident|120000": {
+        "state": "Oregon",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 8350.4875,
+        "state_diff": 4494.487499999999,
+        "state_na": false
+    },
+    "PA|resident|5000": {
+        "state": "Pennsylvania",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 153.5,
+        "state_diff": 3.5,
+        "state_na": false
+    },
+    "PA|resident|9000": {
+        "state": "Pennsylvania",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 276.3,
+        "state_diff": 6.300000000000011,
+        "state_na": false
+    },
+    "PA|resident|12000": {
+        "state": "Pennsylvania",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 368.4,
+        "state_diff": 8.399999999999977,
+        "state_na": false
+    },
+    "PA|resident|20000": {
+        "state": "Pennsylvania",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 614,
+        "state_diff": 14,
+        "state_na": false
+    },
+    "PA|resident|30000": {
+        "state": "Pennsylvania",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 921,
+        "state_diff": 21,
+        "state_na": false
+    },
+    "PA|resident|60000": {
+        "state": "Pennsylvania",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1842,
+        "state_diff": 42,
+        "state_na": false
+    },
+    "PA|resident|120000": {
+        "state": "Pennsylvania",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 3684,
+        "state_diff": 84,
+        "state_na": false
+    },
+    "PA|nonresident|5000": {
+        "state": "Pennsylvania",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 153.5,
+        "state_diff": 3.5,
+        "state_na": false
+    },
+    "PA|nonresident|9000": {
+        "state": "Pennsylvania",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 276.3,
+        "state_diff": 6.300000000000011,
+        "state_na": false
+    },
+    "PA|nonresident|12000": {
+        "state": "Pennsylvania",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 368.4,
+        "state_diff": 8.399999999999977,
+        "state_na": false
+    },
+    "PA|nonresident|20000": {
+        "state": "Pennsylvania",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 614,
+        "state_diff": 14,
+        "state_na": false
+    },
+    "PA|nonresident|30000": {
+        "state": "Pennsylvania",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 921,
+        "state_diff": 21,
+        "state_na": false
+    },
+    "PA|nonresident|60000": {
+        "state": "Pennsylvania",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1842,
+        "state_diff": 42,
+        "state_na": false
+    },
+    "PA|nonresident|120000": {
+        "state": "Pennsylvania",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 3684,
+        "state_diff": 84,
+        "state_na": false
+    },
+    "RI|resident|5000": {
+        "state": "Rhode Island",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "RI|resident|9000": {
+        "state": "Rhode Island",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "RI|resident|12000": {
+        "state": "Rhode Island",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "RI|resident|20000": {
+        "state": "Rhode Island",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 150,
+        "state_diff": -450,
+        "state_na": false
+    },
+    "RI|resident|30000": {
+        "state": "Rhode Island",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 525,
+        "state_diff": -375,
+        "state_na": false
+    },
+    "RI|resident|60000": {
+        "state": "Rhode Island",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1650,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "RI|resident|120000": {
+        "state": "Rhode Island",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 4141,
+        "state_diff": 541,
+        "state_na": false
+    },
+    "RI|nonresident|5000": {
+        "state": "Rhode Island",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "RI|nonresident|9000": {
+        "state": "Rhode Island",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 146.25,
+        "state_diff": -123.75,
+        "state_na": false
+    },
+    "RI|nonresident|12000": {
+        "state": "Rhode Island",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 258.75,
+        "state_diff": -101.25,
+        "state_na": false
+    },
+    "RI|nonresident|20000": {
+        "state": "Rhode Island",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 558.75,
+        "state_diff": -41.25,
+        "state_na": false
+    },
+    "RI|nonresident|30000": {
+        "state": "Rhode Island",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 933.75,
+        "state_diff": 33.75,
+        "state_na": false
+    },
+    "RI|nonresident|60000": {
+        "state": "Rhode Island",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2058.75,
+        "state_diff": 258.75,
+        "state_na": false
+    },
+    "RI|nonresident|120000": {
+        "state": "Rhode Island",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 4658.75,
+        "state_diff": 1058.75,
+        "state_na": false
+    },
+    "SC|resident|5000": {
+        "state": "South Carolina",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "SC|resident|9000": {
+        "state": "South Carolina",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "SC|resident|12000": {
+        "state": "South Carolina",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "SC|resident|20000": {
+        "state": "South Carolina",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 20.7,
+        "state_diff": -579.3,
+        "state_na": false
+    },
+    "SC|resident|30000": {
+        "state": "South Carolina",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 320.7,
+        "state_diff": -579.3,
+        "state_na": false
+    },
+    "SC|resident|60000": {
+        "state": "South Carolina",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2066.14,
+        "state_diff": 266.1399999999999,
+        "state_na": false
+    },
+    "SC|resident|120000": {
+        "state": "South Carolina",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5786.14,
+        "state_diff": 2186.1400000000003,
+        "state_na": false
+    },
+    "SC|nonresident|5000": {
+        "state": "South Carolina",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 43.199999999999996,
+        "state_diff": -106.80000000000001,
+        "state_na": false
+    },
+    "SC|nonresident|9000": {
+        "state": "South Carolina",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 163.2,
+        "state_diff": -106.80000000000001,
+        "state_na": false
+    },
+    "SC|nonresident|12000": {
+        "state": "South Carolina",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 253.2,
+        "state_diff": -106.80000000000001,
+        "state_na": false
+    },
+    "SC|nonresident|20000": {
+        "state": "South Carolina",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 562.64,
+        "state_diff": -37.360000000000014,
+        "state_na": false
+    },
+    "SC|nonresident|30000": {
+        "state": "South Carolina",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1182.6399999999999,
+        "state_diff": 282.6399999999999,
+        "state_na": false
+    },
+    "SC|nonresident|60000": {
+        "state": "South Carolina",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3042.64,
+        "state_diff": 1242.6399999999999,
+        "state_na": false
+    },
+    "SC|nonresident|120000": {
+        "state": "South Carolina",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6762.64,
+        "state_diff": 3162.6400000000003,
+        "state_na": false
+    },
+    "SD|resident|5000": {
+        "state": "South Dakota",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "SD|resident|9000": {
+        "state": "South Dakota",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "SD|resident|12000": {
+        "state": "South Dakota",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "SD|resident|20000": {
+        "state": "South Dakota",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "SD|resident|30000": {
+        "state": "South Dakota",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "SD|resident|60000": {
+        "state": "South Dakota",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "SD|resident|120000": {
+        "state": "South Dakota",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "SD|nonresident|5000": {
+        "state": "South Dakota",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "SD|nonresident|9000": {
+        "state": "South Dakota",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "SD|nonresident|12000": {
+        "state": "South Dakota",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "SD|nonresident|20000": {
+        "state": "South Dakota",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "SD|nonresident|30000": {
+        "state": "South Dakota",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "SD|nonresident|60000": {
+        "state": "South Dakota",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "SD|nonresident|120000": {
+        "state": "South Dakota",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "TN|resident|5000": {
+        "state": "Tennessee",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "TN|resident|9000": {
+        "state": "Tennessee",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "TN|resident|12000": {
+        "state": "Tennessee",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "TN|resident|20000": {
+        "state": "Tennessee",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "TN|resident|30000": {
+        "state": "Tennessee",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "TN|resident|60000": {
+        "state": "Tennessee",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "TN|resident|120000": {
+        "state": "Tennessee",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "TN|nonresident|5000": {
+        "state": "Tennessee",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "TN|nonresident|9000": {
+        "state": "Tennessee",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "TN|nonresident|12000": {
+        "state": "Tennessee",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "TN|nonresident|20000": {
+        "state": "Tennessee",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "TN|nonresident|30000": {
+        "state": "Tennessee",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "TN|nonresident|60000": {
+        "state": "Tennessee",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "TN|nonresident|120000": {
+        "state": "Tennessee",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "TX|resident|5000": {
+        "state": "Texas",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "TX|resident|9000": {
+        "state": "Texas",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "TX|resident|12000": {
+        "state": "Texas",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "TX|resident|20000": {
+        "state": "Texas",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "TX|resident|30000": {
+        "state": "Texas",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "TX|resident|60000": {
+        "state": "Texas",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "TX|resident|120000": {
+        "state": "Texas",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "TX|nonresident|5000": {
+        "state": "Texas",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "TX|nonresident|9000": {
+        "state": "Texas",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "TX|nonresident|12000": {
+        "state": "Texas",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "TX|nonresident|20000": {
+        "state": "Texas",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "TX|nonresident|30000": {
+        "state": "Texas",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "TX|nonresident|60000": {
+        "state": "Texas",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "TX|nonresident|120000": {
+        "state": "Texas",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "UT|resident|5000": {
+        "state": "Utah",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 225,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "UT|resident|9000": {
+        "state": "Utah",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 405,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "UT|resident|12000": {
+        "state": "Utah",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 540,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "UT|resident|20000": {
+        "state": "Utah",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 900,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "UT|resident|30000": {
+        "state": "Utah",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 1350,
+        "state_diff": -341.769,
+        "state_na": false
+    },
+    "UT|resident|60000": {
+        "state": "Utah",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2700,
+        "state_diff": 498.23099999999977,
+        "state_na": false
+    },
+    "UT|resident|120000": {
+        "state": "Utah",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5400,
+        "state_diff": 1800,
+        "state_na": false
+    },
+    "UT|nonresident|5000": {
+        "state": "Utah",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 225,
+        "state_diff": 66,
+        "state_na": false
+    },
+    "UT|nonresident|9000": {
+        "state": "Utah",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 405,
+        "state_diff": 118.80000000000001,
+        "state_na": false
+    },
+    "UT|nonresident|12000": {
+        "state": "Utah",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 540,
+        "state_diff": 158.39999999999998,
+        "state_na": false
+    },
+    "UT|nonresident|20000": {
+        "state": "Utah",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 900,
+        "state_diff": 287.231,
+        "state_na": false
+    },
+    "UT|nonresident|30000": {
+        "state": "Utah",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1350,
+        "state_diff": 450,
+        "state_na": false
+    },
+    "UT|nonresident|60000": {
+        "state": "Utah",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2700,
+        "state_diff": 900,
+        "state_na": false
+    },
+    "UT|nonresident|120000": {
+        "state": "Utah",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5400,
+        "state_diff": 1800,
+        "state_na": false
+    },
+    "VT|resident|5000": {
+        "state": "Vermont",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "VT|resident|9000": {
+        "state": "Vermont",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "VT|resident|12000": {
+        "state": "Vermont",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "VT|resident|20000": {
+        "state": "Vermont",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 108.03750000000001,
+        "state_diff": -491.9625,
+        "state_na": false
+    },
+    "VT|resident|30000": {
+        "state": "Vermont",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 443.0375,
+        "state_diff": -456.9625,
+        "state_na": false
+    },
+    "VT|resident|60000": {
+        "state": "Vermont",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 1448.0375000000001,
+        "state_diff": -351.96249999999986,
+        "state_na": false
+    },
+    "VT|resident|120000": {
+        "state": "Vermont",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5207.35,
+        "state_diff": 1607.3500000000004,
+        "state_na": false
+    },
+    "VT|nonresident|5000": {
+        "state": "Vermont",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "VT|nonresident|9000": {
+        "state": "Vermont",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "VT|nonresident|12000": {
+        "state": "Vermont",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "VT|nonresident|20000": {
+        "state": "Vermont",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 108.03750000000001,
+        "state_diff": -491.9625,
+        "state_na": false
+    },
+    "VT|nonresident|30000": {
+        "state": "Vermont",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 443.0375,
+        "state_diff": -456.9625,
+        "state_na": false
+    },
+    "VT|nonresident|60000": {
+        "state": "Vermont",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 1448.0375000000001,
+        "state_diff": -351.96249999999986,
+        "state_na": false
+    },
+    "VT|nonresident|120000": {
+        "state": "Vermont",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5207.35,
+        "state_diff": 1607.3500000000004,
+        "state_na": false
+    },
+    "VA|resident|5000": {
+        "state": "Virginia",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": -300,
+        "state_diff": -450,
+        "state_na": false
+    },
+    "VA|resident|9000": {
+        "state": "Virginia",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": -300,
+        "state_diff": -570,
+        "state_na": false
+    },
+    "VA|resident|12000": {
+        "state": "Virginia",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": -253.6,
+        "state_diff": -613.6,
+        "state_na": false
+    },
+    "VA|resident|20000": {
+        "state": "Virginia",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 386,
+        "state_diff": -214,
+        "state_na": false
+    },
+    "VA|resident|30000": {
+        "state": "Virginia",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 910.9,
+        "state_diff": 10.899999999999977,
+        "state_na": false
+    },
+    "VA|resident|60000": {
+        "state": "Virginia",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2635.9,
+        "state_diff": 835.9000000000001,
+        "state_na": false
+    },
+    "VA|resident|120000": {
+        "state": "Virginia",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 6085.900000000001,
+        "state_diff": 2485.9000000000005,
+        "state_na": false
+    },
+    "VA|nonresident|5000": {
+        "state": "Virginia",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": -207.9,
+        "state_diff": -357.9,
+        "state_na": false
+    },
+    "VA|nonresident|9000": {
+        "state": "Virginia",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": -26.5,
+        "state_diff": -296.5,
+        "state_na": false
+    },
+    "VA|nonresident|12000": {
+        "state": "Virginia",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 123.5,
+        "state_diff": -236.5,
+        "state_na": false
+    },
+    "VA|nonresident|20000": {
+        "state": "Virginia",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 839.025,
+        "state_diff": 239.02499999999998,
+        "state_na": false
+    },
+    "VA|nonresident|30000": {
+        "state": "Virginia",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1414.025,
+        "state_diff": 514.0250000000001,
+        "state_na": false
+    },
+    "VA|nonresident|60000": {
+        "state": "Virginia",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 3139.025,
+        "state_diff": 1339.025,
+        "state_na": false
+    },
+    "VA|nonresident|120000": {
+        "state": "Virginia",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 6589.025000000001,
+        "state_diff": 2989.0250000000005,
+        "state_na": false
+    },
+    "WA|resident|5000": {
+        "state": "Washington",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "WA|resident|9000": {
+        "state": "Washington",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "WA|resident|12000": {
+        "state": "Washington",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "WA|resident|20000": {
+        "state": "Washington",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "WA|resident|30000": {
+        "state": "Washington",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "WA|resident|60000": {
+        "state": "Washington",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "WA|resident|120000": {
+        "state": "Washington",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "WA|nonresident|5000": {
+        "state": "Washington",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "WA|nonresident|9000": {
+        "state": "Washington",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "WA|nonresident|12000": {
+        "state": "Washington",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "WA|nonresident|20000": {
+        "state": "Washington",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "WA|nonresident|30000": {
+        "state": "Washington",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "WA|nonresident|60000": {
+        "state": "Washington",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "WA|nonresident|120000": {
+        "state": "Washington",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "WI|resident|5000": {
+        "state": "Wisconsin",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "WI|resident|9000": {
+        "state": "Wisconsin",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "WI|resident|12000": {
+        "state": "Wisconsin",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "WI|resident|20000": {
+        "state": "Wisconsin",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 200.9,
+        "state_diff": -399.1,
+        "state_na": false
+    },
+    "WI|resident|30000": {
+        "state": "Wisconsin",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 560.44,
+        "state_diff": -339.55999999999995,
+        "state_na": false
+    },
+    "WI|resident|60000": {
+        "state": "Wisconsin",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 2027.77,
+        "state_diff": 227.76999999999998,
+        "state_na": false
+    },
+    "WI|resident|120000": {
+        "state": "Wisconsin",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 5207.77,
+        "state_diff": 1607.7700000000004,
+        "state_na": false
+    },
+    "WI|nonresident|5000": {
+        "state": "Wisconsin",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 150.5,
+        "state_diff": 0.5,
+        "state_na": false
+    },
+    "WI|nonresident|9000": {
+        "state": "Wisconsin",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 290.5,
+        "state_diff": 20.5,
+        "state_na": false
+    },
+    "WI|nonresident|12000": {
+        "state": "Wisconsin",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 395.5,
+        "state_diff": 35.5,
+        "state_na": false
+    },
+    "WI|nonresident|20000": {
+        "state": "Wisconsin",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 717.08,
+        "state_diff": 117.08000000000004,
+        "state_na": false
+    },
+    "WI|nonresident|30000": {
+        "state": "Wisconsin",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 1157.08,
+        "state_diff": 257.0799999999999,
+        "state_na": false
+    },
+    "WI|nonresident|60000": {
+        "state": "Wisconsin",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 2746.45,
+        "state_diff": 946.4499999999998,
+        "state_na": false
+    },
+    "WI|nonresident|120000": {
+        "state": "Wisconsin",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 5926.45,
+        "state_diff": 2326.45,
+        "state_na": false
+    },
+    "WY|resident|5000": {
+        "state": "Wyoming",
+        "federal_tax": 0,
+        "federal_diff": -400,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "WY|resident|9000": {
+        "state": "Wyoming",
+        "federal_tax": 0,
+        "federal_diff": -720,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "WY|resident|12000": {
+        "state": "Wyoming",
+        "federal_tax": 0,
+        "federal_diff": -960,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "WY|resident|20000": {
+        "state": "Wyoming",
+        "federal_tax": 425,
+        "federal_diff": -1175,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "WY|resident|30000": {
+        "state": "Wyoming",
+        "federal_tax": 1471.5,
+        "federal_diff": -928.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "WY|resident|60000": {
+        "state": "Wyoming",
+        "federal_tax": 5071.5,
+        "federal_diff": 271.5,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "WY|resident|120000": {
+        "state": "Wyoming",
+        "federal_tax": 17867,
+        "federal_diff": 8267,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    },
+    "WY|nonresident|5000": {
+        "state": "Wyoming",
+        "federal_tax": 485,
+        "federal_diff": 85,
+        "state_tax": 0,
+        "state_diff": -150,
+        "state_na": false
+    },
+    "WY|nonresident|9000": {
+        "state": "Wyoming",
+        "federal_tax": 873,
+        "federal_diff": 153,
+        "state_tax": 0,
+        "state_diff": -270,
+        "state_na": false
+    },
+    "WY|nonresident|12000": {
+        "state": "Wyoming",
+        "federal_tax": 1164,
+        "federal_diff": 204,
+        "state_tax": 0,
+        "state_diff": -360,
+        "state_na": false
+    },
+    "WY|nonresident|20000": {
+        "state": "Wyoming",
+        "federal_tax": 2089.5,
+        "federal_diff": 489.5,
+        "state_tax": 0,
+        "state_diff": -600,
+        "state_na": false
+    },
+    "WY|nonresident|30000": {
+        "state": "Wyoming",
+        "federal_tax": 3253.5,
+        "federal_diff": 853.5,
+        "state_tax": 0,
+        "state_diff": -900,
+        "state_na": false
+    },
+    "WY|nonresident|60000": {
+        "state": "Wyoming",
+        "federal_tax": 7718,
+        "federal_diff": 2918,
+        "state_tax": 0,
+        "state_diff": -1800,
+        "state_na": false
+    },
+    "WY|nonresident|120000": {
+        "state": "Wyoming",
+        "federal_tax": 20783,
+        "federal_diff": 11183,
+        "state_tax": 0,
+        "state_diff": -3600,
+        "state_na": false
+    }
+}
