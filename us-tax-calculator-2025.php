@@ -3768,6 +3768,204 @@ document.addEventListener('click', function (e) {
         $tax = $this->apply_credit_2026($tax, $credit, __('credit', 'ustc2025'), $breakdown);
         return $this->finish_2026($tax, $withholding, $breakdown);
     }
+
+    /* ---- 2026 states with special logic. Each receives the breakdown started
+     * by calculate_state_2026() and ends with finish_2026(). ---- */
+
+    /** AL: standard deduction slides with G; personal exemption; same for R and NR. */
+    private function alabama_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $max = $this->num_2026($s, 'al_std_max');
+        $min = $this->num_2026($s, 'al_std_min');
+        $start = $this->num_2026($s, 'al_phase_start');
+        $step = $this->num_2026($s, 'al_phase_step');
+        $reduction = $this->num_2026($s, 'al_phase_reduction');
+        if ($gross < $start || $step <= 0) {
+            $std = $max;
+            $breakdown[] = sprintf(__('Standard deduction: total income below %1$s, deduction = %2$s', 'ustc2025'), $this->money_2026($start), $this->money_2026($std));
+        } else {
+            $steps = floor(($gross - $start) / $step) + 1;
+            $std = max($min, $max - $reduction * $steps);
+            $breakdown[] = sprintf(__('Standard deduction = max(%1$s, %2$s - %3$s x %4$d started steps of %5$s above %6$s) = %7$s', 'ustc2025'),
+                $this->money_2026($min), $this->money_2026($max), $this->money_2026($reduction), $steps, $this->money_2026($step), $this->money_2026($start), $this->money_2026($std));
+        }
+        $exemption = $this->num_2026($s, 'exemption');
+        $taxable = max(0, $gross - $std - $exemption);
+        $breakdown[] = sprintf(__('Taxable income = max(0, %1$s - %2$s - personal exemption %3$s) = %4$s', 'ustc2025'),
+            $this->money_2026($gross), $this->money_2026($std), $this->money_2026($exemption), $this->money_2026($taxable));
+        $tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** ID: flat rate + Permanent Building Fund; no tax at all when taxable income is 0. */
+    private function idaho_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        if ($taxable <= 0) {
+            $breakdown[] = __('Taxable income is 0: no Idaho tax and no Permanent Building Fund.', 'ustc2025');
+            return $this->finish_2026(0.0, $withholding, $breakdown);
+        }
+        $tax = $this->base_tax_2026($taxable, $s, $breakdown);
+        $fund = $this->num_2026($s, 'building_fund');
+        $total = $tax + $fund;
+        $breakdown[] = sprintf(__('Tax = %1$s + Permanent Building Fund %2$s = %3$s', 'ustc2025'), $this->money_2026($tax), $this->money_2026($fund), $this->money_2026($total));
+        return $this->finish_2026($total, $withholding, $breakdown);
+    }
+
+    /** KY: flat rate; credit = percentage of the tax, chosen by taxable income. */
+    private function kentucky_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        $tax = $this->base_tax_2026($taxable, $s, $breakdown);
+        $percent = $this->lookup_2026($s['ky_credit_tiers'], 'taxable_up_to', 'credit_percent', $taxable);
+        $percent = $percent === null ? 0.0 : $percent;
+        $credit = $tax * $percent / 100;
+        $breakdown[] = sprintf(__('Credit = %1$s%% of tax (taxable income %2$s) = %3$s', 'ustc2025'), $percent, $this->money_2026($taxable), $this->money_2026($credit));
+        $tax = $this->apply_credit_2026($tax, $credit, __('credit', 'ustc2025'), $breakdown);
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** MD: state brackets + local tax on taxable income. */
+    private function maryland_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        $state_tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        $rate = $this->num_2026($s, 'local_rate');
+        $local = $taxable * $rate / 100;
+        $breakdown[] = sprintf(__('Local tax = %1$s x %2$s%% = %3$s', 'ustc2025'), $this->money_2026($taxable), $rate, $this->money_2026($local));
+        $total = $state_tax + $local;
+        $breakdown[] = sprintf(__('Total tax = state %1$s + local %2$s = %3$s', 'ustc2025'), $this->money_2026($state_tax), $this->money_2026($local), $this->money_2026($total));
+        return $this->finish_2026($total, $withholding, $breakdown);
+    }
+
+    /** MO: resident standard deduction; non-resident subtracts federal tax x factor (factor by federal tax). */
+    private function missouri_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        if ($residency === 'resident') {
+            $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        } else {
+            $federal_tax = isset($federal_result['tax']) ? floatval($federal_result['tax']) : 0.0;
+            $percent = $this->lookup_2026($s['mo_nr_factors'], 'federal_tax_up_to', 'percent', $federal_tax);
+            $percent = $percent === null ? 0.0 : $percent;
+            $subtract = $federal_tax * $percent / 100;
+            $taxable = max(0, $gross - $subtract);
+            $breakdown[] = sprintf(__('Federal tax %1$s x factor %2$s%% = %3$s', 'ustc2025'), $this->money_2026($federal_tax), $percent, $this->money_2026($subtract));
+            $breakdown[] = sprintf(__('Taxable income = max(0, %1$s - %2$s) = %3$s', 'ustc2025'), $this->money_2026($gross), $this->money_2026($subtract), $this->money_2026($taxable));
+        }
+        $tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** MT: resident standard deduction; non-resident taxable = G - state withholding. */
+    private function montana_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        if ($residency === 'resident') {
+            $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        } else {
+            $taxable = max(0, $gross - $withholding);
+            $breakdown[] = sprintf(__('Taxable income = max(0, total income %1$s - state withholding %2$s) = %3$s', 'ustc2025'),
+                $this->money_2026($gross), $this->money_2026($withholding), $this->money_2026($taxable));
+        }
+        $tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** NY: brackets; credit chosen by total income. */
+    private function new_york_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        $tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        $credit = $this->lookup_2026($s['ny_credit_table'], 'gross_up_to', 'credit', $gross);
+        $credit = $credit === null ? 0.0 : $credit;
+        $breakdown[] = sprintf(__('Credit for total income %1$s = %2$s', 'ustc2025'), $this->money_2026($gross), $this->money_2026($credit));
+        $tax = $this->apply_credit_2026($tax, $credit, __('credit', 'ustc2025'), $breakdown);
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** OH: no tax up to the threshold; above it base tax + rate on the excess. */
+    private function ohio_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        $threshold = $this->num_2026($s, 'oh_threshold');
+        if ($taxable <= $threshold) {
+            $breakdown[] = sprintf(__('Taxable income %1$s <= %2$s: no tax.', 'ustc2025'), $this->money_2026($taxable), $this->money_2026($threshold));
+            return $this->finish_2026(0.0, $withholding, $breakdown);
+        }
+        $base = $this->num_2026($s, 'oh_base_tax');
+        $rate = $this->num_2026($s, 'oh_rate');
+        $tax = $base + ($taxable - $threshold) * $rate / 100;
+        $breakdown[] = sprintf(__('Tax = %1$s + (%2$s - %3$s) x %4$s%% = %5$s', 'ustc2025'),
+            $this->money_2026($base), $this->money_2026($taxable), $this->money_2026($threshold), $rate, $this->money_2026($tax));
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** OR: taxable = G - deduction - calculated federal tax; resident credit. */
+    private function oregon_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $std = $this->num_2026($s, $residency === 'resident' ? 'std_deduction_r' : 'std_deduction_nr');
+        $federal_tax = isset($federal_result['tax']) ? floatval($federal_result['tax']) : 0.0;
+        $taxable = max(0, $gross - $std - $federal_tax);
+        $breakdown[] = sprintf(__('Taxable income = max(0, total income %1$s - deduction %2$s - calculated federal tax %3$s) = %4$s', 'ustc2025'),
+            $this->money_2026($gross), $this->money_2026($std), $this->money_2026($federal_tax), $this->money_2026($taxable));
+        $tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        $credit = $this->num_2026($s, $residency === 'resident' ? 'credit_r' : 'credit_nr');
+        $tax = $this->apply_credit_2026($tax, $credit, __('credit', 'ustc2025'), $breakdown);
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** SC: low rate below the switch; high rate minus a subtraction from it. */
+    private function south_carolina_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        $threshold = $this->num_2026($s, 'sc_threshold');
+        if ($taxable < $threshold) {
+            $rate = $this->num_2026($s, 'sc_low_rate');
+            $tax = $taxable * $rate / 100;
+            $breakdown[] = sprintf(__('Taxable income below %1$s: tax = %2$s x %3$s%% = %4$s', 'ustc2025'),
+                $this->money_2026($threshold), $this->money_2026($taxable), $rate, $this->money_2026($tax));
+        } else {
+            $rate = $this->num_2026($s, 'sc_high_rate');
+            $subtract = $this->num_2026($s, 'sc_high_subtract');
+            $tax = max(0, $taxable * $rate / 100 - $subtract);
+            $breakdown[] = sprintf(__('Taxable income from %1$s: tax = max(0, %2$s x %3$s%% - %4$s) = %5$s', 'ustc2025'),
+                $this->money_2026($threshold), $this->money_2026($taxable), $rate, $this->money_2026($subtract), $this->money_2026($tax));
+        }
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** UT: G x rate; resident credit phases out above a total income threshold. */
+    private function utah_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $rate = $this->num_2026($s, 'flat_rate');
+        $tax = $gross * $rate / 100;
+        $breakdown[] = sprintf(__('Utah tax = total income %1$s x %2$s%% = %3$s', 'ustc2025'), $this->money_2026($gross), $rate, $this->money_2026($tax));
+        if ($residency === 'resident') {
+            $max = $this->num_2026($s, 'ut_credit_max');
+            $start = $this->num_2026($s, 'ut_phaseout_start');
+            $po_rate = $this->num_2026($s, 'ut_phaseout_rate');
+            $credit = min($max, max(0, $max - ($gross - $start) * $po_rate / 100));
+            $breakdown[] = sprintf(__('Credit = %1$s - %2$s%% x (%3$s - %4$s), between 0 and %1$s = %5$s', 'ustc2025'),
+                $this->money_2026($max), $po_rate, $this->money_2026($gross), $this->money_2026($start), $this->money_2026($credit));
+            $tax = $this->apply_credit_2026($tax, $credit, __('credit', 'ustc2025'), $breakdown);
+        } else {
+            $breakdown[] = __('Non-resident: no credit.', 'ustc2025');
+        }
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
+
+    /** VA: brackets; low-income credit when total income is at or below the limit. */
+    private function virginia_tax_2026($gross, $withholding, $residency, $s, $federal_result, $breakdown)
+    {
+        $taxable = $this->taxable_2026($gross, $residency, $s, $breakdown);
+        $tax = $this->marginal_tax_2026($taxable, $s['brackets'], $breakdown);
+        $limit = $this->num_2026($s, 'va_low_income_gross');
+        if ($gross <= $limit) {
+            $tax = $this->apply_credit_2026($tax, $this->num_2026($s, 'va_low_income_credit'), __('low-income credit', 'ustc2025'), $breakdown);
+        } else {
+            $breakdown[] = sprintf(__('Total income above %s: no low-income credit.', 'ustc2025'), $this->money_2026($limit));
+        }
+        return $this->finish_2026($tax, $withholding, $breakdown);
+    }
 }
 
 new USTaxCalculator2025();

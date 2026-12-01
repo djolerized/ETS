@@ -282,11 +282,63 @@ function ustc_check_settings_2026()
     }
 }
 
-ustc_check_baseline();
-ustc_check_na_2025();
-ustc_check_settings_2026();
-ustc_check_expected_2026();
-ustc_check_invariants_2026();
+/** Boundaries worked out by hand from the 2026 spec. */
+function ustc_check_edges_2026()
+{
+    $cases = [
+        // [code, residency, G, state W, expected state tax]
+        ['ID', 'resident', 20000, 300, 0],             // taxable 0: no tax, no building fund
+        ['ID', 'resident', 20911, 300, 0],             // 20911 - 16100 - 4811 = 0
+        ['MD', 'resident', 16099.99, 100, 0],          // G < 16100: full refund
+        ['MD', 'resident', 16100, 100, 616.0],         // 401.125 state + 214.875 local
+        ['OH', 'resident', 28450, 100, 0],             // taxable exactly 26050: no tax
+        ['OH', 'resident', 28450.01, 100, 342.000275], // just above: 342 + 2.75% x 0.01
+        ['VA', 'resident', 15600, 100, 0],             // 166 - 300 credit, floored
+        ['VA', 'nonresident', 15600, 100, 303.5],      // 603.5 - 300
+        ['VA', 'nonresident', 15600.01, 100, 603.5005],// above the limit: no credit
+        ['NY', 'resident', 10000, 100, 13.0],          // 78 - 65
+        ['NY', 'resident', 10000.01, 100, 28.00039],   // 78.00039 - 50
+        ['KY', 'resident', 19010, 100, 0],             // taxable 15650: 100% credit
+        ['KY', 'resident', 19010.01, 100, 109.55007],  // 80% credit
+        ['KY', 'resident', 24225.01, 100, 730.27535],  // taxable 20865.01: no credit
+        ['CT', 'resident', 15000, 100, 0],             // full refund at threshold
+        ['NJ', 'resident', 10000, 100, 0],             // full refund at threshold
+        ['NJ', 'resident', 10500, 100, 133.0],         // 9500 x 1.4% (no second threshold any more)
+        ['DE', 'resident', 9400, 100, 0],              // resident threshold
+        ['DE', 'nonresident', 9400, 100, 0.85],        // no threshold for NR: taxable 6150 -> 66 + 44.85 - 110
+        ['DE', 'nonresident', 12000, 100, 102.25],     // taxable 8750: 66 + 146.25 - 110
+        ['PA', 'resident', 6500.01, 100, 199.550307],  // above threshold: whole G x 3.07%
+        ['UT', 'resident', 10000, 100, 0],             // 445 - 966 credit, floored
+        ['UT', 'resident', 100000, 100, 4450],         // credit fully phased out
+        ['MT', 'nonresident', 400, 500, 0],            // G - W below 0: floored
+        ['SC', 'resident', 45000, 100, 597.0],         // taxable 30000: 5.21% x 30000 - 966
+        ['SC', 'resident', 44999.99, 100, 596.9998],   // just below the switch: 1.99% x 29999.99
+        ['AL', 'resident', 25999.99, 100, 1034.9995],  // full 3000 deduction: taxable 21499.99
+        ['AL', 'resident', 26000, 100, 1036.25],       // first step: deduction 2975, taxable 21525
+        ['AL', 'resident', 40000, 100, 1760.0],        // minimum 2500: taxable 36000
+        ['AR', 'resident', 10000, 100, 0],             // taxable 0 after 15083
+        ['GE', 'nonresident', 30000, 100, 748.5],      // no G - W, no credit any more
+        ['CO', 'nonresident', 30000, 100, 1320.0],     // 4.4% of G
+        ['HI', 'nonresident', 30000, 100, 657.984],    // NR gets the standard deduction too: taxable 20856
+        ['ND', 'nonresident', 70000, 100, 105.7875],   // G - 16100 = 53900; 1.95% x 5425
+        ['IA', 'nonresident', 1000, 100, 0],           // 38 - 40 floored
+        ['MA', 'resident', 8200, 100, 0],              // full refund up to 8000; taxable 0 to 8400
+        ['WV', 'resident', 30000, 100, 727.3],         // taxable 28000: 211 + 421.5 + 94.8
+    ];
+    foreach ($cases as [$code, $res, $g, $swh, $tax]) {
+        $out = ustc_run(2026, ustc_state_name($code), $res, $g, $swh, 0)['state'];
+        T::check("2026 edge $code $res G=$g tax", T::near($out['tax'], $tax, 1e-6), 'got ' . $out['tax'] . ", expected $tax");
+    }
+}
 
-echo sprintf("\n%d passed, %d failed\n", T::$passes, T::$failures);
-exit(T::$failures > 0 ? 1 : 0);
+if (!in_array('--no-run', $argv, true)) {
+    ustc_check_baseline();
+    ustc_check_na_2025();
+    ustc_check_settings_2026();
+    ustc_check_expected_2026();
+    ustc_check_invariants_2026();
+    ustc_check_edges_2026();
+
+    echo sprintf("\n%d passed, %d failed\n", T::$passes, T::$failures);
+    exit(T::$failures > 0 ? 1 : 0);
+}
