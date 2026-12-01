@@ -1,175 +1,136 @@
-# CLAUDE.md - AI Assistant Guide for ETS (US Tax Calculator 2025)
+# CLAUDE.md - AI Assistant Guide for ETS (US Tax Calculator)
 
 ## Project Overview
 
-A WordPress plugin that calculates US federal and state income tax for tax year 2025. It supports all 50 states plus DC, with both resident and non-resident tax scenarios. The plugin provides a frontend calculator via the `[us_tax_calculator_2025]` shortcode and a WordPress admin interface for managing tax settings.
+A WordPress plugin that calculates US federal and state income tax refunds/amounts owed for **tax years 2025 and 2026**. The user picks the tax year in the form (default 2026). Each result is shown for both resident and non-resident scenarios.
+
+- Frontend: `[us_tax_calculator_2025]` shortcode. The shortcode and the file name keep "2025" so existing pages keep working.
+- Admin: **US Tax Calculator 2025** menu with a year switch (2025 / 2026) above the Federal / States / Control tabs.
+- Rules: 2025 follows the existing code (described in `docs/ets-pravila-po-drzavama.md`) plus the fixes listed below. 2026 follows `docs/ets-specifikacija-2026.md`, which is the source of truth (in Serbian).
+
+Coverage: 2025 covers 43 states + DC. 2026 adds Kansas, New Mexico and West Virginia (46 states + DC); those three show **N/A** when 2025 is selected. **IN, MS, NE, OK are not covered** in either year.
 
 ## Repository Structure
 
 ```
 ETS/
-├── us-tax-calculator-2025.php   # Entire plugin (single file, ~3000 lines)
-├── placeholder                  # Empty placeholder file
-└── CLAUDE.md                    # This file
+├── us-tax-calculator-2025.php      # The whole plugin (single file, ~4000 lines)
+├── docs/
+│   ├── ets-specifikacija-2026.md   # 2026 rules (source of truth, Serbian)
+│   └── ets-pravila-po-drzavama.md  # How the 2025 code behaves, incl. known bugs
+├── tests/
+│   ├── run.php                     # CLI test runner (php tests/run.php)
+│   ├── baseline-2025.json          # 2025 results recorded before the 2026 work
+│   ├── show.php                    # Print one calculation with its breakdown
+│   ├── coexist.php                 # Checks two plugin files can be active together
+│   └── wp-stubs.php                # Minimal WordPress function stubs
+├── tools/
+│   └── build-test-edition.php      # Builds the side-by-side TEST edition into dist/
+└── CLAUDE.md
 ```
 
-This is a **single-file WordPress plugin**. All logic — admin UI, frontend form, tax calculations, CSS, and JavaScript — lives in `us-tax-calculator-2025.php`.
+`dist/` is git-ignored build output.
 
 ## Architecture
 
-### Single Class: `USTaxCalculator2025`
-
-The plugin is one PHP class with these sections:
+### Single class: `USTaxCalculator2025`
 
 | Section | Lines (approx.) | Purpose |
 |---------|-----------------|---------|
-| Properties & constructor | 1–71 | State list, WP hook registration |
-| Default settings | 72–560 | `defaults_federal()`, `defaults_states()` — hardcoded defaults for all states |
-| WP integration | 560–655 | Asset enqueue, admin menu, settings registration |
-| Admin UI | 655–1160 | `render_admin_page()` — tabbed settings interface |
-| Admin helpers | 1160–1270 | Bracket/row rendering helpers, control tool |
-| Frontend shortcode | 1270–1360 | `render_shortcode()` — form + result display |
-| Federal tax calc | 1364–1430 | `calculate_federal()`, `progressive_tax()` |
-| State dispatch | 1431–1574 | `calculate_state()` — routes to state-specific methods |
-| State tax methods | 1576–3016 | 31 individual `*_tax()` methods |
+| Properties & constructor | 1–155 | Option names, edition config (live/test), state list, `states_for_year()`, test-edition settings copy |
+| 2025 defaults | 155–640 | `defaults_federal()`, `defaults_states()` |
+| WP integration | 640–740 | Assets, admin menu, `register_settings()` (4 options) |
+| 2025 sanitizing | 740–930 | `sanitize_state_settings()` |
+| 2026 settings & admin | 930–1370 | `defaults_*_2026()`, `meta_2026()`, `notes_2026()`, labels, `sanitize_*_settings_2026()`, `render_admin_2026()` |
+| Admin page | 1370–1750 | `render_admin_page()`: year switch, then the 2025 tabs (unchanged) or the 2026 tabs |
+| Control tool, shortcode, display | 1745–1930 | `render_control_tool()`, `render_shortcode()`, `display_amount()`, `format_result_message()` |
+| Year dispatch | 1930–1955 | `calculate_federal_for_year()`, `calculate_state_for_year()` |
+| 2025 calculation | 1955–3595 | `calculate_federal()`, `calculate_state()` and the 2025 `*_tax()` methods |
+| 2026 calculation | 3595–end | Engine (`marginal_tax_2026()`, generic routine, federal) and the 12 special `*_tax_2026()` methods |
 
-### Key Methods
+### Data flow
 
-- **`render_shortcode()`** — Frontend form that accepts gross income, withholding amounts, state, and residency status
-- **`render_admin_page()`** — Admin settings with tabs: Federal, States (52 sub-tabs), Control/Manual Check
-- **`calculate_federal()`** — Computes federal tax using 2025 progressive brackets
-- **`calculate_state()`** — Dispatcher that routes to the correct state-specific method
-- **`progressive_tax()`** — Generic progressive bracket calculator (federal)
-- **`apply_brackets()`** — Generic bracket calculator used by state methods
-- **Individual state methods** — e.g., `california_tax()`, `new_york_tax()`, `ohio_tax()`
+1. The user submits tax year, total income (G), federal withholding, state withholding (W) and state.
+2. `calculate_federal_for_year()` and `calculate_state_for_year()` route by year. Federal is computed for both residencies, and each state scenario gets the federal result for the same residency (OR and MO use it).
+3. Every calculation returns `['tax' => float, 'tax_diff' => float, 'breakdown' => array]` and may add `'na' => true`.
+4. `tax_diff` = tax − withholding (negative = refund, positive = owed).
+5. Display: `display_amount()` rounds `abs(tax_diff)` to whole dollars, half up (0.01–0.49 down, 0.50–0.99 up). Calculations keep cents; nothing else is rounded.
 
-### Data Flow
+### Tax year 2025
 
-1. User submits: gross income, federal withholding, state withholding, state, residency
-2. `calculate_federal()` computes federal tax (different brackets for resident vs non-resident)
-3. `calculate_state()` dispatches to the correct state method
-4. Each method returns `['tax' => float, 'tax_diff' => float, 'breakdown' => array]`
-5. `tax_diff` = calculated tax - withholding (positive = owed, negative = refund)
+- Options: `ustc2025_federal_settings`, `us_tax_calculator_states_2025`. **Do not rename or migrate them**: the client has saved values.
+- Code is unchanged except for these fixes: Idaho sign (`tax − W`), Ohio 342 add-on only when taxable > 26,050, and federal non-resident brackets now include 32/35/37%.
+- Do not change 2025 behaviour without an explicit request. `tests/baseline-2025.json` records the results from before the 2026 work, and the test runner allows only the three fixes above to differ.
 
-### State Tax Calculation Patterns
+### Tax year 2026
 
-States use one of these approaches:
+- Options: `ustc2026_federal_settings`, `us_tax_calculator_states_2026`.
+- **Every 2026 number lives in settings** (editable in admin). Calculation methods only read settings; never hardcode a 2026 value in a method.
+- `defaults_states_2026()`: per state, only numbers and tables. Common keys are `std_deduction_r`, `std_deduction_nr`, `exemption` (both residencies), `flat_rate` **or** `brackets`, `credit_r`, `credit_nr` and `full_refund_gross`. Special states add prefixed keys (`al_*`, `oh_*`, `sc_*`, `ut_*`, `va_*`, `building_fund`, `local_rate`, `ky_credit_tiers`, `mo_nr_factors`, `ny_credit_table`).
+- Brackets: `[['up_to' => float|'', 'rate' => percent], ...]`, where `''` means "and above". There is no `min_income` and no `base_tax`.
+- `meta_2026()`: fixed, non-editable logic per state: `method` (`none`, `generic` or a `*_tax_2026` method name), `full_refund_compare` (`lte`/`lt`) and `full_refund_resident_only`.
+- `marginal_tax_2026()` is **the only** bracket function for 2026 (sum per segment). Do not use `apply_brackets()` or `progressive_tax()` for 2026.
+- `calculate_state_2026()` handles no-tax states and full-refund thresholds, then runs either `generic_state_2026()` (deductions → flat or brackets → credit floored at 0 → `tax − W`) or a special method.
+- Special methods: AL, ID, KY, MD, MO, MT, NY, OH, OR, SC, UT, VA. Each has the signature `($gross, $withholding, $residency, $s, $federal_result, $breakdown)`, reuses `taxable_2026()`, `base_tax_2026()`, `apply_credit_2026()` and `lookup_2026()`, and ends with `finish_2026()`.
+- Taxable income is floored at 0, and tax after credits is floored at 0.
+- Federal 2026: resident G − standard deduction; non-resident G − state withholding; the same brackets for both, from settings. Federal 2026 rates are percentages, unlike 2025 federal rates, which are decimals.
 
-1. **No income tax** — AK, FL, NV, NH, SD, TN, TX, WA, WY (returns full refund of withholding)
-2. **Flat rate** — e.g., CO, IL, PA, KY (single percentage of taxable income)
-3. **Progressive brackets** — e.g., CA, NY, OR (income split across escalating rate brackets)
-4. **Custom logic** — Some states have unique rules (AL uses federal tax deduction, UT has credits based on federal tax, MO uses federal tax deduction, etc.)
+### Adding or changing a 2026 state
 
-### WordPress Settings Storage
+1. Put its numbers in `defaults_states_2026()` and add a label for each new key in `field_labels_2026()` (and `column_labels_2026()` for new table columns). Admin rendering and sanitizing are generated from the defaults.
+2. If the generic routine fits, there is nothing else to do: `meta_2026()` defaults to `generic`.
+3. Otherwise add a `{state}_tax_2026()` method, register it in `meta_2026()` and describe the rule in `notes_2026()`.
+4. Add expected values to `tests/run.php`.
 
-- **Federal settings:** `ustc2025_federal_settings` option (standard deduction)
-- **State settings:** `us_tax_calculator_states_2025` option (per-state config keyed by state code)
+### Editions (live / test)
 
-### State Settings Structure
+The constructor takes `['edition' => 'test']` to switch the option names (`ustc_test_*`), shortcode (`[us_tax_calculator_test]`), admin menu slug (`ustc-test`), settings groups and asset handles. `php tools/build-test-edition.php` writes `dist/us-tax-calculator-test/us-tax-calculator-test.php` (class `USTaxCalculatorTestEdition`), which can be active next to the live plugin, old or new.
 
-Each state has these base fields (some states add custom fields):
-```php
-[
-    'state_deduction' => float,
-    'personal_credit' => float,
-    'calculation_mode' => 'progressive_brackets' | 'flat_rate',
-    'flat_rate' => float,
-    'brackets' => [
-        ['min_income' => float, 'max_income' => float|'', 'base_tax' => float, 'rate' => float],
-        ...
-    ],
-]
-```
-
-Some states have additional custom fields like `ct_deduction`, `ge_credit`, `id_deduction`, `colorado_deduction`, `ar_tax_credits`, `oh_tax_addon`, etc.
+- On its first run, the test edition copies the live 2025 settings. Its admin has a button to copy them again.
+- Each form posts a hidden `ustc_instance`, and an edition handles only its own submissions. The old live plugin (before 2026) ignores that field, so with both shortcodes on one page a test-form submission also shows the old plugin's 2025 result.
+- Never hardcode the menu slug `ustc2025` or option names. Use `$this->menu_slug`, `$this->option_*` and `$this->group_prefix`.
 
 ## Development Workflow
 
-### No Build System
+There is no build system or package manager. The plugin is pure PHP with inline CSS/JS.
 
-There is no build step, no bundler, and no package manager. The plugin is pure PHP with inline CSS and JavaScript.
+### Tests
 
-### Installation (for testing)
-
-1. Copy `us-tax-calculator-2025.php` into a WordPress installation's `/wp-content/plugins/` directory
-2. Activate the plugin in the WordPress admin dashboard
-3. Configure tax settings via the **US Tax Calculator 2025** admin menu
-4. Add `[us_tax_calculator_2025]` shortcode to any page or post
-
-### No Tests
-
-There are no automated tests (no PHPUnit, no test directory, no CI/CD). All testing is manual through the WordPress frontend and admin interface. The plugin includes a "Control/Manual Check" tab in admin for testing calculations.
-
-### No Linting/Formatting Config
-
-No `.editorconfig`, `phpcs.xml`, `.eslintrc`, or other code style configuration exists.
-
-## Conventions to Follow
-
-### Code Style
-
-- PSR-12 style PHP: opening braces on new lines for classes/functions, 4-space indentation
-- WordPress coding conventions for hooks/filters: `add_shortcode()`, `add_action()`, `get_option()`, etc.
-- Security: use `esc_html()`, `esc_attr()`, `wp_kses_post()` for output escaping; `sanitize_text_field()` and type-casting for input sanitization
-- Translatable strings: wrap user-facing text in `__('string', 'ustc2025')` or `sprintf(__(...))` for the `ustc2025` text domain
-
-### Adding a New State Tax Calculation
-
-When adding support for a new state:
-
-1. **Add a private method** named `{state_name}_tax()` following the pattern of existing methods. The method must return:
-   ```php
-   ['tax' => float, 'tax_diff' => float, 'breakdown' => array]
-   ```
-2. **Add routing** in `calculate_state()` with an `if ($code === 'XX')` block that calls the new method
-3. **Set defaults** in `defaults_states()` with the state's default brackets, deduction, and calculation mode
-4. **Verify** the state is already in the `$states_info` array (all 50 states + DC are listed)
-5. **Include a breakdown** — every calculation step should append a human-readable string to the `$breakdown` array
-
-### State Method Signatures
-
-State tax methods have inconsistent signatures (historical). Common patterns:
-
-```php
-// Most common (newer states)
-private function state_tax($gross, $withholding, $residency, $settings)
-
-// States needing federal result (AL, OR, UT, MO)
-private function state_tax($gross, $withholding, $residency, $settings, $federal_result)
-
-// Some older states use a &$breakdown reference parameter
-private function state_tax($gross, $withholding, $settings, &$breakdown)
-private function state_tax($gross, $withholding, $residency, $settings, &$breakdown)
+```
+php tests/run.php                       # all checks (should end with "0 failed")
+php tests/show.php 2026 "Ohio" resident 40000 500 3000   # one case with breakdown
+php -l us-tax-calculator-2025.php
+php tools/build-test-edition.php
+php tests/coexist.php OLD_OR_NEW_LIVE.php dist/us-tax-calculator-test/us-tax-calculator-test.php
 ```
 
-Newer state methods (SC, VT, MT, OH, IL) initialize `$breakdown` internally and do not use a reference parameter. Follow this pattern for new states.
+`tests/run.php` covers:
+- the 2025 regression against the baseline (all states, both residencies, 7 incomes)
+- the 2026 expected values from the spec, plus hand-computed boundary cases
+- invariants for every state and residency: tax ≥ 0, Rez = tax − W, non-empty breakdown
+- display rounding
+- the 2026 settings form round trip and admin labels
+- rendering of every admin tab, the shortcode and the Control tool, with PHP notices counted as failures
 
-### Commit Message Style
+Never re-record the baseline (`--record-baseline`) to make a failing 2025 check pass.
 
-Based on the project history, commit messages follow this format:
-- `Add {State} ({code}) state tax calculation support` — for new states
-- `Fix {State} tax calculation ...` — for bug fixes
-- `Update {State} tax calculation with {feature}` — for enhancements
+### Installation
 
-### State Code Note
+Live: copy `us-tax-calculator-2025.php` into `wp-content/plugins/<folder>/` (replace the existing file to upgrade; the settings stay). Test edition: upload `dist/us-tax-calculator-test.zip` via Plugins → Add New → Upload and put `[us_tax_calculator_test]` on a page.
 
-Georgia uses `GE` instead of the standard `GA` FIPS code. This is an established convention in this codebase — do not change it.
+## Conventions
 
-## Supported States
-
-All 50 states + DC are listed in `$states_info`. States with **custom tax methods** (31 total):
-
-AL, AR, CA, CO, CT, DE, GE, HI, IA, ID, IL, KY, LA, MD, ME, MN, MO, MT, NC, ND, NJ, NY, OH, OR, PA, RI, SC, UT, VA, VT, WI
-
-States handled by the **generic fallback** in `calculate_state()`: AZ, MA, MI, NC
-
-**No income tax states** (handled inline): AK, DC, FL, NV, NH, SD, TN, TX, WA, WY
+- PSR-12 style PHP, 4-space indentation; WordPress APIs for hooks and options.
+- Escape output (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`); sanitize input (`sanitize_text_field`, casts).
+- User-facing strings use `__()` with the `ustc2025` text domain.
+- Every calculation step appends a readable line to the breakdown.
+- Georgia uses the code `GE`, not `GA`. Do not change it.
+- Commit messages: `Add {State} ({code}) ...`, `Fix {State} tax calculation ...`, `Update {State} ...`.
 
 ## Key Gotchas
 
-- **Monolithic file**: All 3000+ lines are in one file. When making changes, be precise about line locations.
-- **No autoloading**: No Composer, no PSR-4. Everything is in one class.
-- **Inline assets**: CSS and JS are rendered inline via `wp_enqueue_scripts` using `wp_add_inline_style` and `wp_add_inline_script`.
-- **Settings sanitization**: `sanitize_state_settings()` handles input validation with type-casting and preserves custom fields per state.
-- **Rate format**: State bracket rates are stored as percentages (e.g., `5.3` for 5.3%), while federal rates are decimals (e.g., `0.10` for 10%). Be careful with this difference.
-- **Breakdown arrays**: Every calculation method must populate a `$breakdown` array with human-readable step-by-step strings showing the math.
+- **Rate formats**: state rates are percentages in both years. Federal rates are decimals in 2025 (hardcoded in `calculate_federal()`) and percentages in 2026 settings.
+- **2025 state methods** have inconsistent signatures (some take `&$breakdown`), and 2025 uses `apply_brackets()` (single row + `base_tax`). Leave them as they are unless asked.
+- **2025 generic fallback** in `calculate_state()` handles AZ, MA, MI, NC and NJ. `new_jersey_tax()` is dead code. In the 2025 generic path the credit is subtracted from `tax_diff` without a floor.
+- **Known 2025 admin notice (pre-existing)**: Oregon's 2025 defaults lack `state_deduction`/`personal_credit`, so the 2025 States tab emits "Undefined array key" notices for Oregon. Calculation is not affected.
+- **Settings forms post all states at once** (hidden tabs). A state missing from the form is reset to defaults by the sanitizer.
